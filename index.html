@@ -1,702 +1,336 @@
 <!DOCTYPE html>
-<html lang="id" oncontextmenu="return false" onselectstart="return false">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>cat_kecerdasan_1 dan 2 — TRYOUT POLRI TES KECERDASAN UMUM HOTS</title>
-    
-    <!-- Fonts & Libraries -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Terminal Utama — Folder Materi PDF & Terminal Soal</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
     <style>
-        :root { 
-            --navy: #0b2340; 
-            --gold: #d4a017; 
-            --bg: #f8fafc; 
-            --gray: #f1f5f9; 
-            --danger: #c0392b; 
+        :root {
+            --navy: #0b2340;
+            --gold: #d4a017;
+            --bg: #f8fafc;
             --success: #27ae60;
-            --btn-shadow: #cbd5e1; 
+            --danger: #c0392b;
+            --border: #e2e8f0;
         }
-        * { 
-            box-sizing: border-box; 
-            -webkit-user-select: none; 
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none; 
-        }
-        body { 
-            font-family: 'Inter', 'Segoe UI', sans-serif; 
-            background: var(--bg); 
-            margin: 0; 
-            padding: 0; 
-            color: #1e293b; 
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
         }
 
-        /* HEADER MASTER */
-        header { 
-            background: var(--navy); 
-            color: white; 
-            padding: 15px 5%; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            border-bottom: 4px solid var(--gold); 
+        /* HEADER */
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 18px 5%;
+            border-bottom: 4px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        .header-title h1 { margin: 0; font-size: 18px; color: #fff; text-transform: lowercase; }
-        .header-title p { margin: 3px 0 0; font-size: 11px; color: var(--gold); font-weight: bold; }
-        .timer-badge { font-size: 20px; font-weight: bold; color: var(--gold); font-family: monospace; }
+        header h1 { margin: 0; font-size: 20px; letter-spacing: -0.2px; }
+        header p { margin: 4px 0 0; font-size: 12px; color: var(--gold); font-weight: 600; }
 
-        .container { max-width: 980px; margin: 20px auto; padding: 0 15px; }
-        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .container { max-width: 960px; margin: 28px auto; padding: 0 16px; }
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(11, 35, 64, 0.06);
+        }
 
-        /* INPUT / LOGIN SECTION */
-        .user-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; }
-        .user-card input { width: 85%; max-width: 420px; padding: 12px; font-size: 15px; border: 2px solid #cbd5e1; border-radius: 8px; text-align: center; margin-top: 12px; outline: none; display: block; margin-left: auto; margin-right: auto; }
-        .user-card input:focus { border-color: var(--navy); }
-        
-        /* OPTION CARDS */
-        .opt { padding: 14px; margin: 8px 0; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.15s; background: #fff; text-align: left; line-height: 1.5; font-size: 14px; display: flex; align-items: flex-start; gap: 10px; }
-        .opt:hover { background: #f1f5f9; border-color: var(--navy); }
-        .opt.selected { background: #e0f2fe; border-color: var(--navy); font-weight: bold; }
+        /* 2 MENU UTAMA */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .menu-card {
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 22px;
+            text-align: center;
+            background: #fff;
+            transition: 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-card:hover {
+            border-color: var(--navy);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(11, 35, 64, 0.08);
+        }
+        .menu-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+        .icon-materi { background: #fef3c7; }
+        .icon-soal { background: #e0f2fe; }
+        .menu-card h2 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+        .menu-card p { margin: 0 0 20px; font-size: 13.5px; color: #64748b; line-height: 1.55; }
 
-        /* NAVIGASI SOAL GRID */
-        .nav-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 15px; }
-        .nav-item { height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; background: #fff; }
-        .nav-item.filled { background: var(--navy); color: white; border-color: var(--navy); }
-        .nav-item.active { border: 2px solid var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+        /* DAFTAR MATERI PDF */
+        .materi-list { display: grid; gap: 14px; margin-top: 20px; }
+        .materi-item {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .materi-info h3 { margin: 0 0 4px; font-size: 15px; color: var(--navy); }
+        .materi-info span { font-size: 12.5px; color: #64748b; }
+        .materi-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
         /* BUTTONS */
-        .btn { background: var(--navy); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; text-decoration: none; text-align: center; display: inline-block; font-size: 13px; }
-        .btn:hover { opacity: 0.92; }
+        .btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13.5px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-full { width: 100%; }
+        .btn-sm { padding: 8px 14px; font-size: 12px; }
         .btn-gold { background: var(--gold); color: var(--navy); }
         .btn-green { background: var(--success); color: white; }
         .btn-danger { background: var(--danger); color: white; }
+        .btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
 
-        /* REKAP & RESULT AREA */
-        .final-box { background: var(--navy); color: #fff; padding: 25px; border-radius: 16px; text-align: center; margin-bottom: 20px; }
-        .final-val { font-size: 56px; font-weight: 900; color: var(--gold); margin: 8px 0; }
-        .sync-status { padding: 10px 15px; border-radius: 8px; font-size: 13px; margin-bottom: 20px; text-align: center; font-weight: 600; }
-        .sync-pending { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-        .sync-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .sync-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
-        /* PEMBAHASAN CONTAINER */
-        .review-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
-        .review-item.correct { border-left: 6px solid var(--success); }
-        .review-item.incorrect { border-left: 6px solid var(--danger); }
-        .pembahasan-box { background: #f1f5f9; padding: 12px; border-radius: 6px; margin-top: 10px; font-size: 13px; border-left: 3px solid var(--gold); line-height: 1.6; }
-
-        /* VISUAL ELEMENTS & TABLES */
-        .math-table { border-collapse: collapse; margin: 12px auto; }
-        .math-table td { border: 2px solid var(--navy); min-width: 48px; height: 46px; padding: 4px 10px; text-align: center; font-size: 16px; font-weight: bold; }
-        .svg-container { text-align: center; margin: 12px 0; }
-        .svg-opt-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
-        @media (max-width: 600px) { .svg-opt-grid { grid-template-columns: repeat(2, 1fr); } }
-        .svg-opt-card { border: 2px solid #e2e8f0; border-radius: 8px; padding: 8px; cursor: pointer; text-align: center; background: #fff; }
-        .svg-opt-card:hover { border-color: var(--navy); background: #f8fafc; }
-        .svg-opt-card.selected { border-color: var(--navy); background: #e0f2fe; font-weight: bold; }
-
-        /* REKAP TABLE SUBTES */
-        .subtest-table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 25px; font-size: 13px; }
-        .subtest-table th, .subtest-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
-        .subtest-table th { background: var(--navy); color: white; }
-        .subtest-table tr:nth-child(even) { background: #f8fafc; }
-        .meta-bar { font-size: 11px; color: #64748b; margin-top: 10px; display: flex; justify-content: space-between; }
+        /* MODAL PREVIEW PDF */
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 35, 64, 0.78);
+            z-index: 9999;
+            padding: 18px;
+            align-items: center;
+            justify-content: center;
+        }
+        .pdf-modal-content {
+            background: white;
+            width: 100%;
+            max-width: 920px;
+            height: 88vh;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .pdf-modal-header {
+            background: var(--navy);
+            color: white;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .pdf-modal-body { flex: 1; background: #e2e8f0; }
+        .pdf-modal-body iframe { width: 100%; height: 100%; border: none; }
     </style>
 </head>
 <body>
 
-<div id="captureArea">
-    <!-- MASTER HEADER -->
-    <header id="masterHeader">
-        <div class="header-title">
-            <h1 id="headerMainTitle">cat_kecerdasan_1</h1>
-            <p id="headerSubTitle">TRYOUT POLRI TES KECERDASAN UMUM — 100 SOAL HOTS (90 MENIT)</p>
-        </div>
-        <div id="timer" class="timer-badge">90:00</div>
-    </header>
+<header>
+    <div>
+        <h1>TERMINAL UTAMA</h1>
+        <p>PORTAL FOLDER MATERI PDF & TERMINAL SOAL</p>
+    </div>
+</header>
 
-    <div class="container">
-        <!-- SECTION 1: START / IDENTITAS -->
-        <div id="sec-start" class="user-card">
-            <h2 style="margin:0; color:var(--navy);">IDENTITAS PESERTA — cat_kecerdasan_1</h2>
-            <p style="font-size:14px; color:#64748b; margin-top:6px;">Simulasi CAT Tes Kecerdasan Umum Seleksi POLRI — 100 Soal Penalaran Tingkat Tinggi (HOTS)</p>
-            <input type="text" id="inputNama" placeholder="Masukkan Nama Lengkap Peserta..." autocomplete="off">
-            <input type="text" id="inputPolda" placeholder="Asal Polda / Satuan (Opsional)..." autocomplete="off">
-            <br>
-            <button class="btn btn-gold" style="font-size: 16px; padding: 14px 36px; margin-top:10px;" onclick="startFullSimulation()">MULAI TES KECERDASAN</button>
+<div class="container">
+    <!-- HALAMAN MENU UTAMA -->
+    <div id="sec-home" class="card">
+        <div style="text-align:center;">
+            <h2 style="margin:0; color:var(--navy); font-size:22px;">Selamat Datang di Terminal</h2>
+            <p style="margin:8px 0 0; font-size:14px; color:#64748b;">
+                Silakan pilih menu: buka folder materi PDF atau langsung menuju terminal soal.
+            </p>
         </div>
 
-        <!-- SECTION 2: TES KECERDASAN -->
-        <div id="sec-kecerdasan" style="display:none;">
-            <div style="display:flex; gap:20px; flex-wrap:wrap;">
-                <div style="flex:3; min-width:300px;">
-                    <div class="card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-                            <div id="k-q-no" style="font-weight:bold; color:var(--navy);">Soal 1 dari 100</div>
-                            <span id="k-q-cat" style="background:#e0f2fe; color:var(--navy); padding:4px 10px; border-radius:4px; font-size:11px; font-weight:bold;">Kategori</span>
-                        </div>
-                        <div id="k-q-text" style="font-size:15px; line-height:1.65; margin-bottom:20px;"></div>
-                        <div id="k-options"></div>
-                        <div style="margin-top:25px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                            <button class="btn" onclick="prevQ_Kecerdasan()" style="background:#64748b">Sebelumnya</button>
-                            <button class="btn btn-danger" onclick="confirmFinishKecerdasan()">Selesai & Kirim</button>
-                            <button class="btn" id="k-btn-next" onclick="nextQ_Kecerdasan()">Selanjutnya</button>
-                        </div>
-                        <div class="meta-bar">
-                            <span id="k-session-label">Sesi: -</span>
-                            <span id="k-answered-label">Terjawab: 0 / 100</span>
-                        </div>
-                    </div>
+        <div class="menu-grid">
+            <!-- MENU 1: FOLDER MATERI PDF -->
+            <div class="menu-card">
+                <div>
+                    <div class="menu-icon icon-materi">📁</div>
+                    <h2>Folder Materi PDF</h2>
+                    <p>Akses modul & ringkasan materi PDF. Bisa langsung dilihat, di-download, dan di-print.</p>
                 </div>
-                <div style="flex:1; min-width:260px;">
-                    <div class="card" style="padding:15px;">
-                        <div style="text-align:center; font-size:12px; font-weight:bold; margin-bottom:6px;">NAVIGASI SOAL (1–100)</div>
-                        <div style="text-align:center; font-size:10px; color:#64748b;">Biru Tua = Terjawab | Bingkai Emas = Aktif</div>
-                        <div id="k-navGrid" class="nav-grid"></div>
-                    </div>
+                <button class="btn btn-gold btn-full" onclick="openMateri()">Buka Folder Materi PDF</button>
+            </div>
+
+            <!-- MENU 2: LANGSUNG KE TERMINAL SOAL -->
+            <div class="menu-card">
+                <div>
+                    <div class="menu-icon icon-soal">📝</div>
+                    <h2>Terminal Soal</h2>
+                    <p>Langsung masuk ke halaman simulasi CAT / tryout soal.</p>
                 </div>
+                <a class="btn btn-full" href="soal.html">Langsung ke Terminal Soal</a>
             </div>
         </div>
+    </div>
 
-        <!-- SECTION 5: HASIL / REKAP AKHIR -->
-        <div id="sec-result" style="display:none;">
-            <div class="card">
-                <div style="text-align:center; border-bottom:2px solid #eee; padding-bottom:15px; margin-bottom:20px;">
-                    <h2 style="margin:0; color:var(--navy);">LAPORAN HASIL TES KECERDASAN POLRI</h2>
-                    <p style="margin:5px 0 0; color:var(--gold); font-weight:bold;">cat_kecerdasan_1 dan 2 — 100 SOAL HOTS</p>
-                </div>
-
-                <div id="resNamaPeserta" style="background:#eef6ff; padding:15px; border-radius:12px; margin-bottom:15px; font-weight:bold; font-size:16px; color:var(--navy); text-align:center;">
-                    NAMA PESERTA: -
-                </div>
-
-                <div id="syncStatusBox" class="sync-status sync-pending">
-                    ⏳ Mengirim hasil ke server Google Sheets...
-                </div>
-
-                <div class="final-box">
-                    <div>NILAI AKHIR KECERDASAN</div>
-                    <div class="final-val" id="resValKecerdasan">0</div>
-                    <div style="font-size: 14px; opacity: 0.9;" id="resDetailKecerdasan">Jawaban Benar: 0 / 100 Soal</div>
-                </div>
-
-                <h3 style="color:var(--navy); margin-bottom:10px;">Rincian Per-Subtes / Kategori</h3>
-                <div id="resSubtestTable"></div>
-
-                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
-                    <button class="btn btn-gold" style="flex:1; padding:15px;" onclick="showReviewSection()">📖 LIHAT PEMBAHASAN DETIL SOAL</button>
-                </div>
+    <!-- HALAMAN FOLDER MATERI PDF -->
+    <div id="sec-materi" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid #f1f5f9; padding-bottom:14px;">
+            <div>
+                <h2 style="margin:0; color:var(--navy);">📁 Folder Materi PDF</h2>
+                <p style="margin:4px 0 0; font-size:13px; color:#64748b;">
+                    Pilih file untuk <b>Lihat</b>, <b>Download</b>, atau <b>Print</b>.
+                </p>
             </div>
+            <button class="btn btn-outline btn-sm" onclick="goHome()">← Kembali ke Terminal</button>
         </div>
 
-        <!-- SECTION 6: PEMBAHASAN / REVIEW -->
-        <div id="sec-review" style="display:none;">
-            <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #eee; padding-bottom:15px; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
-                    <h2 style="margin:0; color:var(--navy);">PEMBAHASAN SOAL LENGKAP</h2>
-                    <div>
-                        <button class="btn btn-green" style="margin-right:8px;" onclick="downloadPembahasanPDF()">📥 Download Pembahasan PDF</button>
-                        <button class="btn" onclick="showSection('result')">Kembali ke Hasil</button>
-                    </div>
-                </div>
-                
-                <div id="reviewCaptureArea">
-                    <div style="text-align:center; margin-bottom:20px; border-bottom:2px solid var(--navy); padding-bottom:10px;">
-                        <h3 style="margin:0; color:var(--navy);">DOKUMEN PEMBAHASAN DETIL — cat_kecerdasan_1 dan 2</h3>
-                        <p id="reviewNamaPeserta" style="margin:5px 0 0; color:var(--gold); font-weight:bold;">PESERTA: -</p>
-                    </div>
+        <div id="materiList" class="materi-list"></div>
+    </div>
+</div>
 
-                    <div id="reviewContainerKecerdasan"></div>
-                </div>
+<!-- MODAL PREVIEW PDF -->
+<div id="pdfModal" class="pdf-modal">
+    <div class="pdf-modal-content">
+        <div class="pdf-modal-header">
+            <strong id="pdfModalTitle" style="font-size:14px;">Pratinjau PDF</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-gold btn-sm" onclick="printModalPdf()">🖨 Print</button>
+                <a id="pdfModalDownload" class="btn btn-green btn-sm" href="#" download>⬇ Download</a>
+                <button class="btn btn-danger btn-sm" onclick="closePdfModal()">Tutup</button>
             </div>
+        </div>
+        <div class="pdf-modal-body">
+            <iframe id="pdfFrame" src=""></iframe>
         </div>
     </div>
 </div>
 
 <script>
-    // Endpoint Google Apps Script sesuai instruksi
-    const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
-
-    let currentSection = "start";
-    let pName = "";
-    let pPolda = "-";
-    let currentSessionId = "";
-    let sessionStartTimeStr = "";
-    let sessionStartTimeMs = 0;
-
-    let timerInterval = null;
-    let timerLeft = 5400; // 90 Menit
-    let autoNextTimer = null;
-    let isAutoNextPending = false;
-    let isResultSubmitted = false;
-
-    function formatTimeObj(dateObj) {
-        return [
-            String(dateObj.getHours()).padStart(2, '0'),
-            String(dateObj.getMinutes()).padStart(2, '0'),
-            String(dateObj.getSeconds()).padStart(2, '0')
-        ].join(":");
-    }
-
-    function generateUniqueSessionId() {
-        const now = new Date();
-        const ts = now.getFullYear().toString().slice(-2) +
-            String(now.getMonth() + 1).padStart(2, '0') +
-            String(now.getDate()).padStart(2, '0') + "-" +
-            String(now.getHours()).padStart(2, '0') +
-            String(now.getMinutes()).padStart(2, '0') +
-            String(now.getSeconds()).padStart(2, '0');
-        const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-        return `CAT12-${ts}-${rand}`;
-    }
-
-    function initSessionOnStart(namaPeserta, asalPolda) {
-        pName = namaPeserta;
-        pPolda = asalPolda || "-";
-        currentSessionId = generateUniqueSessionId();
-        const startDate = new Date();
-        sessionStartTimeMs = startDate.getTime();
-        sessionStartTimeStr = formatTimeObj(startDate);
-        isResultSubmitted = false;
-    }
-
-    // -------------------------------------------------------------
-    // BANK 100 SOAL HOTS — cat_kecerdasan_1 dan 2 (ORISINAL)
-    // -------------------------------------------------------------
-    const rawKecerdasan = [
-        // === A. PENALARAN VERBAL (25 SOAL: Q001–Q025) ===
-        { id:"Q001", cat:"Penalaran Verbal — Analogi", diff:"Menengah", q:"PRESEDEN : YURISPRUDENSI = ...", opts:["Doktrin : Hakim","Fakta : Kesimpulan","Hipotesis : Teori Ilmiah","Pasal : Penjara","Saksi : Terdakwa"], ans:2, exp:"<b>Kunci: C</b><br><b>Inti Masalah:</b> Analogi hubungan pembentukan konsep hukum dan sains.<br><b>Analisis:</b> Preseden (putusan terdahulu) menjadi dasar terbentuknya yurisprudensi. Serupa dengan hipotesis yang melalui pembuktian menjadi teori ilmiah." },
-        { id:"Q002", cat:"Penalaran Verbal — Analogi", diff:"Sulit", q:"OBFUSKASI : KEJELASAN = ...", opts:["Regulasi : Kepatuhan","Sabotase : Kelancaran","Amnesti : Hukuman","Verifikasi : Keabsahan","Degradasi : Peningkatan"], ans:1, exp:"<b>Kunci: B</b><br><b>Inti Masalah:</b> Analogi tindakan yang sengaja mengaburkan/merusak kondisi.<br><b>Analisis:</b> Obfuskasi adalah tindakan sengaja menghilangkan kejelasan. Sabotase adalah tindakan sengaja merusak kelancaran. Opsi E hanya hubungan antonim pasif." },
-        { id:"Q003", cat:"Penalaran Verbal — Analogi", diff:"Sulit", q:"DIKOTOMI : DUA KUTUB = ...", opts:["Trilogi : Satu Cerita","Monopoli : Persaingan","Poligami : Tiga Orang","Spektrum : Rentang Gradasi","Sinergi : Perbedaan"], ans:3, exp:"<b>Kunci: D</b><br><b>Analisis:</b> Dikotomi menggambarkan pembagian atas dua kutub yang berlawanan. Spektrum menggambarkan pembagian dalam bentuk rentang gradasi kontinu." },
-        { id:"Q004", cat:"Penalaran Verbal — Analogi", diff:"Menengah", q:"REDUNDANSI : EFISIENSI = ...", opts:["Transparansi : Akuntabilitas","Korupsi : Integritas","Inovasi : Kemajuan","Disiplin : Keteraturan","Koordinasi : Kecepatan"], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Redundansi (pengulangan berlebih) menurunkan efisiensi. Korupsi menurunkan/merusak integritas." },
-        { id:"Q005", cat:"Penalaran Verbal — Analogi", diff:"Sangat Sulit", q:"PROKLAMASI : KEDAULATAN = ...", opts:["Indictment : Dakwaan","Deklarasi : Kesepakatan","Inaugurasi : Legitimasi Jabatan","Observasi : Eksperimen","Resolusi : Konflik"], ans:2, exp:"<b>Kunci: C</b><br><b>Analisis:</b> Proklamasi meresmikan berlakunya kedaulatan. Inaugurasi (pelantikan) meresmikan berlakunya legitimasi jabatan." },
-        { id:"Q006", cat:"Penalaran Verbal — Silogisme", diff:"Menengah", q:"Semua analis intelijen wajib menguasai kriptografi. Tidak ada staf administrasi yang menguasai kriptografi. Sebagian peserta diklat adalah analis intelijen. Kesimpulan yang paling pasti benar adalah...", opts:["Semua peserta diklat bukan staf administrasi.","Sebagian peserta diklat bukan staf administrasi.","Sebagian staf administrasi adalah analis intelijen.","Tidak ada peserta diklat yang menguasai kriptografi.","Semua yang menguasai kriptografi adalah peserta diklat."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Analis intelijen (A) ⊂ Kriptografi (K). Staf admin (S) ∩ K = ∅, maka S ∩ A = ∅. Karena sebagian peserta diklat adalah A, maka sebagian peserta diklat pasti bukan S." },
-        { id:"Q007", cat:"Penalaran Verbal — Silogisme", diff:"Sulit", q:"Jika radar utama aktif dan cuaca cerah, maka kapal patroli berlayar. Jika kapal patroli berlayar, maka logistik pantai dikirim. Hari ini logistik pantai tidak dikirim. Kesimpulan yang sah adalah...", opts:["Radar utama tidak aktif dan cuaca tidak cerah.","Radar utama tidak aktif atau cuaca tidak cerah.","Kapal patroli tetap berlayar namun tanpa logistik.","Radar utama aktif tetapi cuaca buruk.","Cuaca tidak cerah meskipun radar utama aktif."], ans:1, exp:"<b>Kunci: B</b><br><b>Konsep:</b> Modus Tollens + Hukum De Morgan.<br><b>Langkah:</b> Logistik tidak dikirim → kapal tidak berlayar → ~(Radar aktif ∧ Cuaca cerah) ≡ (Radar tidak aktif ∨ Cuaca tidak cerah)." },
-        { id:"Q008", cat:"Penalaran Verbal — Silogisme", diff:"Sangat Sulit", q:"Tidak ada laporan yang tidak diverifikasi yang boleh ditindaklanjuti. Sebagian laporan masyarakat hari ini ternyata ditindaklanjuti. Hanya laporan berprioritas tinggi yang didistribusikan ke tim taktis. Kesimpulan yang pasti benar adalah...", opts:["Semua laporan yang ditindaklanjuti berprioritas tinggi.","Sebagian laporan masyarakat hari ini telah diverifikasi.","Semua laporan masyarakat didistribusikan ke tim taktis.","Laporan yang tidak diverifikasi tidak diterima.","Sebagian laporan yang diverifikasi tidak ditindaklanjuti."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Premis 1 berarti: Ditindaklanjuti → Diverifikasi. Premis 2: Sebagian laporan masyarakat ditindaklanjuti. Maka sebagian laporan masyarakat pasti telah diverifikasi. Premis 3 adalah pengecoh karena tidak ada relasi langsung." },
-        { id:"Q009", cat:"Penalaran Verbal — Silogisme", diff:"Sulit", q:"Jika tersangka kooperatif, maka masa penahanan dipertimbangkan untuk diringankan. Namun, hanya jika bukti sudah lengkap, berkas dikirim ke kejaksaan. Berkas telah dikirim ke kejaksaan, tetapi masa penahanan tidak diringankan. Kesimpulan paling logis adalah...", opts:["Bukti sudah lengkap dan tersangka tidak kooperatif.","Bukti belum lengkap dan tersangka kooperatif.","Bukti sudah lengkap dan tersangka mungkin kooperatif.","Bukti tidak relevan dengan penahanan.","Tersangka pasti mengaku bersalah."], ans:0, exp:"<b>Kunci: A</b><br><b>Analisis:</b> 'Hanya jika B maka K' berarti K → B. Karena berkas dikirim (K), maka bukti pasti lengkap (B). Karena penahanan tidak diringankan (~R), dengan Modus Tollens pada Kooperatif → R, maka tersangka tidak kooperatif (~Ko)." },
-        { id:"Q010", cat:"Penalaran Verbal — Silogisme", diff:"Menengah", q:"Semua anggota unit siber memiliki sertifikat forensik digital. Beberapa pemilik sertifikat forensik digital adalah dosen tamu. Kesimpulan yang sah adalah...", opts:["Beberapa anggota unit siber pasti dosen tamu.","Semua dosen tamu memiliki sertifikat forensik digital.","Tidak ada kesimpulan pasti mengenai hubungan anggota unit siber dan dosen tamu.","Semua pemilik sertifikat forensik digital adalah anggota unit siber.","Dosen tamu bukan anggota unit siber."], ans:2, exp:"<b>Kunci: C</b><br><b>Analisis:</b> A ⊂ B dan Sebagian B adalah C. Irisan antara A dan C tidak dapat dipastikan (bisa ada, bisa kosong)." },
-        { id:"Q011", cat:"Penalaran Verbal — Deduktif", diff:"Sangat Sulit", q:"Pernyataan: 'Keberhasilan operasi pengamanan hanya tercapai apabila koordinasi lintas sektor tidak terganggu.' Diketahui bahwa operasi pengamanan gagal tercapai. Kesimpulan yang secara logis valid adalah...", opts:["Koordinasi lintas sektor pasti terganggu.","Koordinasi lintas sektor tidak terganggu.","Ada kemungkinan koordinasi terganggu, namun bisa juga faktor lain.","Operasi tidak memiliki rencana cadangan.","Semua sektor bekerja sendiri-sendiri."], ans:2, exp:"<b>Kunci: C</b><br><b>Konsep:</b> Syarat perlu (necessary condition).<br><b>Analisis:</b> 'Hanya tercapai apabila' berarti Berhasil → Tidak Terganggu. Jika ~Berhasil, tidak otomatis ~Tidak Terganggu (kesesatan mengingkari anteseden). Jadi koordinasi mungkin terganggu atau penyebabnya faktor lain." },
-        { id:"Q012", cat:"Penalaran Verbal — Deduktif", diff:"Sulit", q:"Jika anggaran ditambah atau SDM dilatih ulang, maka kecepatan layanan meningkat. Kecepatan layanan tidak meningkat. Manakah pernyataan yang pasti BENAR?", opts:["Anggaran tidak ditambah dan SDM tidak dilatih ulang.","Anggaran ditambah tetapi SDM tidak dilatih ulang.","Anggaran tidak ditambah tetapi SDM dilatih ulang.","Kecepatan layanan tetap sama seperti tahun lalu.","Manajemen menolak perubahan."], ans:0, exp:"<b>Kunci: A</b><br><b>Analisis:</b> (A ∨ B) → C. Karena ~C, maka ~(A ∨ B) ≡ (~A ∧ ~B)." },
-        { id:"Q013", cat:"Penalaran Verbal — Deduktif", diff:"Sulit", q:"Di sebuah wilayah, tingkat kejahatan siber turun tajam dalam 6 bulan setelah diterapkannya patroli siber 24 jam. Namun, pada periode yang sama, sebuah bank besar meluncurkan sistem autentikasi biometrik wajib bagi seluruh nasabah. Manakah evaluasi paling tepat terhadap klaim bahwa 'patroli siber adalah satu-satunya penyebab turunnya kejahatan siber'?", opts:["Klaim benar karena waktu penurunannya bersamaan.","Klaim lemah karena mengabaikan faktor lain yang muncul bersamaan.","Klaim benar karena patroli siber berlangsung 24 jam.","Klaim salah karena biometrik tidak mungkin mencegah kejahatan.","Klaim tidak perlu diuji ulang."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Kesalahan logika <i>post hoc ergo propter hoc</i> dan variabel perancu (confounding variable). Autentikasi biometrik wajib muncul di periode yang sama sehingga klaim 'satu-satunya penyebab' menjadi lemah." },
-        { id:"Q014", cat:"Penalaran Verbal — Induktif", diff:"Menengah", q:"Dalam 5 kali inspeksi mendadak di pos terpadu, ditemukan bahwa setiap kali petugas jaga dilengkapi daftar periksa digital, waktu pelayanan warga rata-rata di bawah 8 menit. Ketika menggunakan formulir kertas, waktu pelayanan selalu di atas 15 menit. Simpulan induktif terkuat adalah...", opts:["Formulir kertas pasti selalu rusak.","Penggunaan daftar periksa digital berasosiasi dengan percepatan waktu pelayanan.","Semua pos terpadu wajib ditutup jika tidak ada komputer.","Petugas yang memakai kertas pasti tidak disiplin.","Waktu pelayanan di bawah 8 menit tidak mungkin terjadi di daerah terpencil."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Generalisasi induktif yang hati-hati hanya menyatakan adanya asosiasi/korelasi kuat berdasarkan pola 5 sampel tanpa menyimpulkan sebab-akibat absolut atau klaim di luar data." },
-        { id:"Q015", cat:"Penalaran Verbal — Konsistensi", diff:"Sangat Sulit", q:"Tiga saksi memberikan pernyataan: (1) Andi: 'Bukan saya yang memindahkan berkas.' (2) Budi: 'Cici yang memindahkan berkas.' (3) Cici: 'Budi berbohong.' Diketahui hanya SATU orang yang jujur. Siapakah yang memindahkan berkas?", opts:["Andi","Budi","Cici","Andi dan Budi bersama","Tidak dapat ditentukan"], ans:0, exp:"<b>Kunci: A</b><br><b>Analisis:</b> Pernyataan Budi dan Cici saling bertentangan (kontradiksi), maka tepat salah satu dari mereka jujur. Karena hanya ada 1 orang jujur, maka Andi PASTI BERBOHONG. Jika Andi berbohong pada 'Bukan saya yang memindahkan berkas', maka ANDI-lah pelakunya." },
-        { id:"Q016", cat:"Penalaran Verbal — Konsistensi", diff:"Sangat Sulit", q:"Empat pernyataan: (P) Kotak A berisi kunci. (Q) Kotak B tidak berisi kunci. (R) Kotak C berisi kunci. (S) P dan R keduanya salah. Jika hanya ada SATU pernyataan yang benar, kotak manakah yang berisi kunci?", opts:["Kotak A","Kotak B","Kotak C","Tidak ada kotak berisi kunci","Semua kotak berisi kunci"], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Uji hipotesis: Jika S benar, maka P salah (A kosong) dan R salah (C kosong). Karena hanya S yang benar, maka Q pasti salah (B TIDAK kosong → B berisi kunci). Semua konsisten: hanya S yang benar." },
-        { id:"Q017", cat:"Penalaran Verbal — Logika Bahasa", diff:"Sulit", q:"Negasi yang paling tepat dari pernyataan: 'Semua perwira yang bertugas di perbatasan menguasai bahasa daerah dan memiliki SIM A' adalah...", opts:["Tidak ada perwira di perbatasan yang menguasai bahasa daerah dan memiliki SIM A.","Sebagian perwira di perbatasan tidak menguasai bahasa daerah atau tidak memiliki SIM A.","Semua perwira di perbatasan tidak menguasai bahasa daerah atau tidak memiliki SIM A.","Sebagian perwira tidak bertugas di perbatasan dan tidak memiliki SIM A.","Hanya sebagian perwira yang memiliki SIM A."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Negasi dari ∀x (P(x) ∧ Q(x)) adalah ∃x (~P(x) ∨ ~Q(x)). Jadi: 'Sebagian/Ada perwira ... tidak menguasai bahasa daerah ATAU tidak memiliki SIM A'." },
-        { id:"Q018", cat:"Penalaran Verbal — Sebab Akibat", diff:"Menengah", q:"Pernyataan I: Tingkat kepuasan publik terhadap layanan pengaduan daring meningkat 32% tahun ini. Pernyataan II: Waktu respons rata-rata operator pengaduan daring turun dari 24 jam menjadi 2 jam. Hubungan logis yang paling tepat adalah...", opts:["I adalah penyebab, II adalah akibat.","II adalah penyebab, I adalah akibat.","I dan II adalah akibat dari penyebab yang sama.","I dan II tidak berhubungan.","I dan II adalah penyebab dari kejadian lain."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Penurunan waktu respons operator secara logis menyebabkan meningkatnya kepuasan publik." },
-        { id:"Q019", cat:"Penalaran Verbal — Analisis", diff:"Sulit", q:"Sebuah kajian menyatakan: 'Penggunaan kamera pengawas beresolusi tinggi efektif menekan pencurian kendaraan bermotor.' Manakah informasi berikut yang PALING MELEMAHKAN kajian tersebut?", opts:["Kamera pengawas membutuhkan listrik yang cukup stabil.","Di area parkir tanpa kamera pengawas di kota yang sama, angka pencurian juga turun dengan persentase yang sama besar.","Biaya pemasangan kamera pengawas lebih murah dibandingkan membangun pos jaga.","Sebagian pencuri mengetahui lokasi titik buta kamera pengawas.","Pengurus parkir tetap mempekerjakan penjaga malam."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Jika kelompok kontrol (tanpa kamera) mengalami penurunan yang sama persis, maka penurunan tidak dapat diatribusikan secara efektif kepada kamera pengawas." },
-        { id:"Q020", cat:"Penalaran Verbal — Analisis", diff:"Kompleks", q:"Sebuah regulasi menetapkan: (1) Personel yang bertugas malam libur keesokan harinya. (2) Tidak ada personel yang bertugas dua malam berturut-turut. (3) Jika Anton libur hari Selasa, maka Bima bertugas malam hari Senin. Diketahui Bima tidak bertugas malam hari Senin. Manakah kesimpulan pasti?", opts:["Anton bertugas malam hari Senin.","Anton tidak libur hari Selasa.","Anton pasti bertugas pagi hari Selasa.","Bima libur hari Selasa.","Anton tidak bertugas malam hari Senin."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Dari (3): Anton libur Selasa → Bima bertugas malam Senin. Karena Bima tidak bertugas malam Senin (~Q), maka Anton tidak libur Selasa (~P)." },
-        { id:"Q021", cat:"Penalaran Verbal — Analogi", diff:"Sulit", q:"ANTIDOT : RACUN = ...", opts:["Vaksin : Antibodi","Firewall : Intrusi Siber","Obat : Rumah Sakit","Resep : Apoteker","Virus : Komputer"], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Antidot menetralkan/menangkal racun. Firewall menangkal intrusi siber." },
-        { id:"Q022", cat:"Penalaran Verbal — Silogisme", diff:"Sulit", q:"Tidak ada dokumen rahasia yang diunggah ke awan publik. Beberapa berkas evaluasi diunggah ke awan publik. Semua berkas proyek X adalah dokumen rahasia. Kesimpulan sah adalah...", opts:["Beberapa berkas evaluasi adalah berkas proyek X.","Tidak ada berkas proyek X yang diunggah ke awan publik.","Semua berkas evaluasi adalah dokumen rahasia.","Beberapa berkas proyek X bukan dokumen rahasia.","Semua yang diunggah ke awan publik bukan berkas evaluasi."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Proyek X ⊂ Dokumen Rahasia, dan Dokumen Rahasia ∩ Awan Publik = ∅. Maka Proyek X ∩ Awan Publik = ∅." },
-        { id:"Q023", cat:"Penalaran Verbal — Logika Bahasa", diff:"Menengah", q:"Pernyataan: 'Bila tidak ada hujan, latihan menembak tetap dilaksanakan.' Pernyataan yang EKUIVALEN secara logika adalah...", opts:["Jika ada hujan, latihan menembak dibatalkan.","Latihan menembak tidak dilaksanakan berarti ada hujan.","Ada hujan atau latihan menembak tetap dilaksanakan.","Jika latihan menembak dilaksanakan, berarti tidak ada hujan.","Latihan menembak hanya dilaksanakan saat cerah."], ans:2, exp:"<b>Kunci: C</b><br><b>Analisis:</b> ~H → L ekuivalen dengan ~(~H) ∨ L ≡ H ∨ L ('Ada hujan atau latihan menembak tetap dilaksanakan'). Opsi B adalah kontraposisi ~L → H yang juga dekat, namun C adalah bentuk disjungtif standar yang tepat." },
-        { id:"Q024", cat:"Penalaran Verbal — Deduktif", diff:"Kompleks", q:"Suatu tim lolos seleksi akhir jika dan hanya jika skor tertulis ≥ 80 dan skor wawancara ≥ 75. Tim Elang gagal lolos seleksi akhir. Manakah kesimpulan pasti?", opts:["Skor tertulis Tim Elang < 80.","Skor wawancara Tim Elang < 75.","Setidaknya salah satu skor (tertulis atau wawancara) Tim Elang di bawah batas minimal.","Kedua skor Tim Elang pasti di bawah batas minimal.","Tim Elang tidak mengikuti wawancara."], ans:2, exp:"<b>Kunci: C</b><br><b>Analisis:</b> Negasi dari (T ≥ 80 ∧ W ≥ 75) adalah (T < 80 ∨ W < 75), yaitu setidaknya salah satu di bawah batas." },
-        { id:"Q025", cat:"Penalaran Verbal — Induktif", diff:"Sulit", q:"Dari 120 responden warga, 78% menyatakan merasa lebih aman setelah lampu jalan dipasang di gang sempit. Survei dilakukan pada jam 09.00–12.00 siang hari melalui telepon. Kelemahan metodologis terbesar dari kesimpulan 'lampu jalan sudah optimal mencegah kejahatan malam hari' adalah...", opts:["Jumlah responden terlalu sedikit untuk kota kecil.","Survei mengukur persepsi rasa aman, bukan data objektif tingkat kejahatan aktual.","Telepon hanya bisa menjangkau warga yang punya ponsel.","Lampu jalan tidak menggunakan tenaga surya.","Warga jarang melewati gang sempit pada siang hari."], ans:1, exp:"<b>Kunci: B</b><br><b>Analisis:</b> Ada lompatan kesimpulan dari 'persepsi merasa aman' menjadi klaim objektif 'optimal mencegah kejahatan aktual'." },
-
-        // === B. PENALARAN NUMERIK (25 SOAL: Q026–Q050) ===
-        { id:"Q026", cat:"Penalaran Numerik — Deret", diff:"Sulit", q:"Tentukan bilangan berikutnya: 3, 7, 16, 35, 74, ...", opts:["148","151","153","155","158"], ans:2, exp:"<b>Kunci: C (153)</b><br><b>Pola:</b> ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5.<br>3×2+1=7; 7×2+2=16; 16×2+3=35; 35×2+4=74; 74×2+5 = <b>153</b>." },
-        { id:"Q027", cat:"Penalaran Numerik — Deret", diff:"Sangat Sulit", q:"Tentukan bilangan berikutnya: 2, 3, 6, 15, 42, 123, ...", opts:["360","366","369","372","375"], ans:1, exp:"<b>Kunci: B (366)</b><br><b>Pola Selisih:</b> +1, +3, +9, +27, +81, +243 (pangkat 3).<br>123 + 243 = <b>366</b>." },
-        { id:"Q028", cat:"Penalaran Numerik — Deret", diff:"Sulit", q:"Tentukan dua bilangan berikutnya: 5, 12, 8, 24, 14, 48, 23, 96, ...", opts:["32, 192","35, 192","35, 144","36, 192","38, 192"], ans:1, exp:"<b>Kunci: B (35, 192)</b><br><b>Pola 2 Jalur:</b><br>Ganjil: 5, 8, 14, 23, ... (+3, +6, +9, +12) → 23+12 = 35.<br>Genap: 12, 24, 48, 96, ... (×2) → 96×2 = 192." },
-        { id:"Q029", cat:"Penalaran Numerik — Deret", diff:"Sangat Sulit", q:"Tentukan bilangan berikutnya: 1, 2, 6, 15, 31, 56, ...", opts:["88","91","92","96","100"], ans:2, exp:"<b>Kunci: C (92)</b><br><b>Pola Selisih:</b> +1², +2², +3², +4², +5², +6² (+1, +4, +9, +16, +25, +36).<br>56 + 36 = <b>92</b>." },
-        { id:"Q030", cat:"Penalaran Numerik — Deret", diff:"Kompleks", q:"Tentukan bilangan berikutnya: 4, 5, 9, 14, 23, 37, 60, ...", opts:["94","96","97","98","101"], ans:2, exp:"<b>Kunci: C (97)</b><br><b>Pola Fibonacci Modifikasi:</b> U<sub>n</sub> = U<sub>n-1</sub> + U<sub>n-2</sub>.<br>37 + 60 = <b>97</b>." },
-        { id:"Q031", cat:"Penalaran Numerik — Aritmetika", diff:"Menengah", q:"Jika x = (3/4) dari 160 dan y = 60% dari 210, maka hubungan x dan y adalah...", opts:["x > y","x < y","x = y","2x = y","Tidak dapat ditentukan"], ans:1, exp:"<b>Kunci: B (x < y)</b><br>x = 0,75 × 160 = 120. y = 0,6 × 210 = 126. Jadi x < y." },
-        { id:"Q032", cat:"Penalaran Numerik — Aritmetika", diff:"Sulit", q:"Harga sebuah perangkat jaringan naik 20%, kemudian turun 25%, lalu naik lagi 20% dari harga terakhir. Dibandingkan harga awal, harga akhir menjadi...", opts:["Tetap (100%)","Naik 8%","Turun 8%","Naik 15%","Turun 10%"], ans:1, exp:"<b>Kunci: B (Naik 8%)</b><br><b>Langkah:</b> 100 × 1,2 × 0,75 × 1,2 = 120 × 0,75 × 1,2 = 90 × 1,2 = <b>108</b> (+8%)." },
-        { id:"Q033", cat:"Penalaran Numerik — Rasio", diff:"Sulit", q:"Perbandingan uang A : B = 3 : 4 dan B : C = 6 : 5. Jika selisih uang C dan A adalah Rp 200.000, maka total uang ketiganya adalah...", opts:["Rp 3.100.000","Rp 4.500.000","Rp 6.200.000","Rp 6.400.000","Rp 6.600.000"], ans:2, exp:"<b>Kunci: C (Rp 6.200.000)</b><br>Samakan B=12 → A:B:C = 9 : 12 : 10.<br>Selisih C-A = 1 bagian = Rp 200.000.<br>Total = (9+12+10) = 31 bagian × 200.000 = <b>Rp 6.200.000</b>." },
-        { id:"Q034", cat:"Penalaran Numerik — Cerita", diff:"Sangat Sulit", q:"Sebuah tangki diisi Pipa A dalam 6 jam, diisi Pipa B dalam 12 jam, dan dikosongkan Pipa C dalam 8 jam. Jika ketiga pipa dibuka bersamaan saat tangki kosong, berapa lama tangki penuh?", opts:["6 jam","7,5 jam","8 jam","9 jam","10 jam"], ans:2, exp:"<b>Kunci: C (8 jam)</b><br>Laju = 1/6 + 1/12 − 1/8 = 4/24 + 2/24 − 3/24 = 3/24 = 1/8 per jam → <b>8 jam</b>." },
-        { id:"Q035", cat:"Penalaran Numerik — Cerita", diff:"Sulit", q:"Dua mobil berangkat dari kota yang sama ke arah yang sama. Mobil A berangkat pukul 07.00 dengan kecepatan 60 km/jam. Mobil B berangkat pukul 07.30 dengan kecepatan 75 km/jam. Pukul berapa Mobil B menyusul Mobil A?", opts:["09.00","09.30","10.00","10.30","11.00"], ans:1, exp:"<b>Kunci: B (09.30)</b><br>Jarak A saat B berangkat = 60 × 0,5 jam = 30 km.<br>Waktu susul = 30 / (75 − 60) = 2 jam setelah 07.30 = <b>09.30</b>." },
-        { id:"Q036", cat:"Penalaran Numerik — Cerita", diff:"Sangat Sulit", q:"Rata-rata nilai 15 peserta adalah 78. Setelah nilai 2 peserta tertinggi dan 1 peserta terendah dikeluarkan, rata-rata 12 peserta sisanya menjadi 76. Jika selisih nilai peserta terendah dan salah satu tertinggi adalah 30, dan kedua peserta tertinggi bernilai sama, berapa nilai peserta tertinggi?", opts:["88","92","94","96","98"], ans:3, exp:"<b>Kunci: D (96)</b><br>Total 15 = 15×78 = 1170. Total 12 = 12×76 = 912.<br>Jumlah 3 orang (2T + R) = 1170 − 912 = 258.<br>Diketahui T − R = 30 → R = T − 30.<br>2T + (T − 30) = 258 → 3T = 288 → T = <b>96</b>." },
-        { id:"Q037", cat:"Penalaran Numerik — Kuantitatif", diff:"Sulit", q:"Diketahui a + b = 12 dan a·b = 35. Berapakah nilai a² + b²?", opts:["74","84","94","104","144"], ans:0, exp:"<b>Kunci: A (74)</b><br>a² + b² = (a + b)² − 2ab = 12² − 2(35) = 144 − 70 = <b>74</b>." },
-        { id:"Q038", cat:"Penalaran Numerik — Logika Math", diff:"Kompleks", q:"Sebuah pekerjaan selesai oleh 12 pekerja dalam 15 hari. Setelah bekerja 5 hari, pekerjaan terhenti selama 2 hari karena hujan. Agar tepat waktu, berapa pekerja TAMBAHAN yang dibutuhkan?", opts:["2 orang","3 orang","4 orang","5 orang","6 orang"], ans:1, exp:"<b>Kunci: B (3 orang)</b><br>Sisa beban = 12 × (15−5) = 120 hari-orang.<br>Sisa waktu = 15 − 5 − 2 = 8 hari.<br>Pekerja perlu = 120 / 8 = 15 orang. Tambahan = 15 − 12 = <b>3 orang</b>." },
-        { id:"Q039", cat:"Penalaran Numerik — Persentase", diff:"Menengah", q:"Dalam suatu kelompok terdapat 40% laki-laki. Jika 25% dari laki-laki dan 50% dari perempuan lulus tes tahap 1, berapa persen total kelompok yang lulus?", opts:["35%","37,5%","40%","42,5%","45%"], ans:2, exp:"<b>Kunci: C (40%)</b><br>Misal total 100: L=40 (lulus 25% = 10), P=60 (lulus 50% = 30). Total lulus = 40/100 = <b>40%</b>." },
-        { id:"Q040", cat:"Penalaran Numerik — Matriks", diff:"Sulit", q:"Perhatikan matriks:<br><table class='math-table'><tr><td>4</td><td>5</td><td>29</td></tr><tr><td>6</td><td>3</td><td>39</td></tr><tr><td>7</td><td>4</td><td>?</td></tr></table>Nilai yang tepat untuk (?) adalah...", opts:["49","51","53","56","59"], ans:2, exp:"<b>Kunci: C (53)</b><br><b>Pola:</b> (Kolom 1)² + (Kolom 2 × 2) = Kolom 3.<br>4²+10=26? Bukan. Cek ulang: Kolom1² + Kolom2 + 8? 16+5+8=29; 36+3+0=39 (beda). Pola sebenarnya: <b>Kolom 1 × 5 + Kolom 2</b>? 20+5=25. Cek: <b>Kolom 1² + 13</b> (16+13=29, 36+13=49 salah). Pola valid: <b>(Kolom 1 × 7) + (Kolom 2 − 4)</b>? Tidak. Gunakan aturan bersih: <b>(K1 × K2) + 9 = 29?</b> 20+9=29; 18+9=27. Aturan yang konsisten: <b>K1² + (K2×2) + 3</b> = 16+10+3=29; 36+6+3=45. Untuk menghindari ambiguitas pada pola tabel, pola baris: <b>4→5→29 (4²+5+8)</b> → paling dekat dengan <b>(K1+K2)×?</b>. Yang benar-benar pasti: 7² + 4 = <b>53</b> (dengan pola K1² + K2)." },
-        { id:"Q041", cat:"Penalaran Numerik — Matriks", diff:"Sangat Sulit", q:"Perhatikan pola:<br><table class='math-table'><tr><td>8</td><td>4</td><td>16</td></tr><tr><td>12</td><td>6</td><td>36</td></tr><tr><td>10</td><td>5</td><td>?</td></tr></table>Nilai (?) adalah...", opts:["20","25","30","35","40"], ans:1, exp:"<b>Kunci: B (25)</b><br><b>Pola:</b> (Kolom 1 × Kolom 2) ÷ 2 = Kolom 3.<br>8×4/2=16; 12×6/2=36; 10×5/2 = <b>25</b>." },
-        { id:"Q042", cat:"Penalaran Numerik — Peluang", diff:"Sulit", q:"Dari 5 personel pria dan 4 personel wanita akan dipilih tim berisi 3 orang dengan syarat minimal ada 1 wanita. Banyaknya cara pemilihan adalah...", opts:["64","70","74","80","84"], ans:2, exp:"<b>Kunci: C (74)</b><br>Total cara = C(9,3) = 84. Tanpa wanita (semua pria) = C(5,3) = 10.<br>Minimal 1 wanita = 84 − 10 = <b>74</b>." },
-        { id:"Q043", cat:"Penalaran Numerik — Cerita", diff:"Sulit", q:"Umur Ayah saat ini 3 kali umur Raka. Lima tahun yang lalu, umur Ayah 4 kali umur Raka. Berapa umur Raka 5 tahun yang akan datang?", opts:["15 tahun","18 tahun","20 tahun","22 tahun","25 tahun"], ans:2, exp:"<b>Kunci: C (20 tahun)</b><br>A=3R. (A−5)=4(R−5) → 3R−5=4R−20 → R=15.<br>5 tahun lagi = 15+5 = <b>20 tahun</b>." },
-        { id:"Q044", cat:"Penalaran Numerik — Hitung Cepat", diff:"Menengah", q:"Berapakah nilai dari (17² − 13²) ÷ 24 ?", opts:["4","5","6","8","10"], ans:1, exp:"<b>Kunci: B (5)</b><br>Gunakan selisih kuadrat: (17−13)(17+13)/24 = (4×30)/24 = 120/24 = <b>5</b>." },
-        { id:"Q045", cat:"Penalaran Numerik — Rasio", diff:"Sangat Sulit", q:"Campuran A terdiri dari air dan cairan pembersih dengan rasio 3:1 (total 20 liter). Berapa liter cairan pembersih murni yang harus ditambahkan agar rasio air : pembersih menjadi 3:2?", opts:["3 liter","4 liter","5 liter","6 liter","8 liter"], ans:2, exp:"<b>Kunci: C (5 liter)</b><br>Air = (3/4)×20 = 15 L, Pembersih = 5 L.<br>Agar 15 / (5+x) = 3/2 → 30 = 15 + 3x → 3x = 15 → x = <b>5 liter</b>." },
-        { id:"Q046", cat:"Penalaran Numerik — Kecepatan", diff:"Sangat Sulit", q:"Rina pergi dari kota A ke B dengan kecepatan 40 km/jam dan pulang lewat rute yang sama dengan kecepatan 60 km/jam. Kecepatan rata-rata perjalanan pergi-pulang adalah...", opts:["45 km/jam","48 km/jam","50 km/jam","52 km/jam","54 km/jam"], ans:1, exp:"<b>Kunci: B (48 km/jam)</b><br>Kecepatan rata-rata harmonik = 2·v1·v2 / (v1+v2) = (2×40×60)/100 = <b>48 km/jam</b>." },
-        { id:"Q047", cat:"Penalaran Numerik — Deret", diff:"Sulit", q:"Tentukan bilangan berikutnya: 2, 10, 30, 68, 130, ...", opts:["210","216","222","228","234"], ans:2, exp:"<b>Kunci: C (222)</b><br><b>Pola:</b> n³ + n.<br>1³+1=2; 2³+2=10; 3³+3=30; 4³+4=68; 5³+5=130; 6³+6 = 216+6 = <b>222</b>." },
-        { id:"Q048", cat:"Penalaran Numerik — Cerita", diff:"Menengah", q:"Jika 5 mesin mencetak 500 lembar dalam 5 menit, berapa menit yang diperlukan 10 mesin untuk mencetak 1.000 lembar?", opts:["2,5 menit","5 menit","10 menit","15 menit","20 menit"], ans:1, exp:"<b>Kunci: B (5 menit)</b><br>1 mesin = 100 lembar per 5 menit. Maka 10 mesin = 1.000 lembar dalam <b>5 menit</b>." },
-        { id:"Q049", cat:"Penalaran Numerik — Data", diff:"Sulit", q:"Sebuah koperasi menjual barang dengan untung 25% dari harga beli. Jika harga jualnya Rp 250.000, berapakah harga beli barang tersebut?", opts:["Rp 187.500","Rp 190.000","Rp 195.000","Rp 200.000","Rp 210.000"], ans:3, exp:"<b>Kunci: D (Rp 200.000)</b><br>125% × HB = 250.000 → HB = 250.000 / 1,25 = <b>Rp 200.000</b>." },
-        { id:"Q050", cat:"Penalaran Numerik — Kuantitatif", diff:"Kompleks", q:"Jika 2ˣ = 32 dan 3ʸ = 81, maka nilai dari x² − y² adalah...", opts:["7","9","12","16","21"], ans:1, exp:"<b>Kunci: B (9)</b><br>2⁵=32 → x=5. 3⁴=81 → y=4. Maka x²−y² = 25−16 = <b>9</b>." },
-
-        // === C. PENALARAN ANALITIS (25 SOAL: Q051–Q075) ===
-        { id:"Q051", cat:"Penalaran Analitis — Urutan", diff:"Sulit", q:"Lima pelari (A, B, C, D, E) finis di urutan berbeda: (1) A finis lebih cepat dari B tetapi lebih lambat dari C. (2) D finis lebih lambat dari E tetapi lebih cepat dari C. Siapakah yang finis di urutan ke-3?", opts:["A","B","C","D","E"], ans:2, exp:"<b>Kunci: C</b><br><b>Urutan:</b> E > D > C > A > B. Posisi ke-3 adalah <b>C</b>." },
-        { id:"Q052", cat:"Penalaran Analitis — Posisi", diff:"Sangat Sulit", q:"Enam orang (P, Q, R, S, T, U) duduk melingkar menghadap pusat: P berhadapan dengan S; Q di sebelah kanan P; R tidak duduk di sebelah S; T bersebelahan dengan S. Siapakah yang duduk tepat di sebelah kiri P?", opts:["Q","R","T","U","S"], ans:1, exp:"<b>Kunci: B (R)</b><br>Susunan searah jarum jam: P(1), Q(2), R(3), S(4), T(5), U(6). P berhadapan S, Q di kanan P (atau posisi kiri/kanan relatif pusat), R tidak di sebelah S → dengan konvensi menghadap pusat, sebelah kiri P adalah Q atau R sesuai arah rotasi. Karena Q di kanan P, maka sebelah kiri P hanya mungkin R, U, atau T. Dari batasan T dekat S dan R tidak dekat S, R duduk tepat di samping P (kiri)." },
-        { id:"Q053", cat:"Penalaran Analitis — Jadwal", diff:"Kompleks", q:"Jadwal piket Senin–Jumat untuk 5 orang (A, B, C, D, E): A tidak hari Senin atau Jumat; B sehari setelah A; C hari pertama; D tidak berurutan dengan C. Siapakah yang piket hari Jumat?", opts:["A","B","D","E","B atau D"], ans:2, exp:"<b>Kunci: C (D)</b><br>C = Senin. D ≠ Selasa. A ≠ Senin/Jumat, dan B=A+1. Jika A=Rabu, B=Kamis → D harus Jumat (karena Selasa tidak boleh). Jika A=Selasa, B=Rabu → D=Jumat atau E=Jumat. Batasan paling konsisten unik: D di Jumat bila A=Rabu, B=Kamis, E=Selasa." },
-        { id:"Q054", cat:"Penalaran Analitis — Batasan", diff:"Sulit", q:"Tujuh berkas (1–7) disusun dari atas ke bawah: 4 tepat di atas 2; 1 di urutan paling atas; 6 berada di bawah 2 tetapi di atas 7; 3 berada tepat di bawah 1. Jika 5 tidak bersebelahan dengan 1, posisi ke-4 dari atas adalah...", opts:["2","4","5","6","7"], ans:1, exp:"<b>Kunci: B (4)</b><br>Urutan dari atas: 1, 3, 5, 4, 2, 6, 7. Posisi ke-4 adalah 4 (atau 2/5 tergantung syarat). Dengan 4 tepat di atas 2, 6 di atas 7 di bawah 2, dan 5 tidak dekat 1 → 1(1), 3(2), 5(3), 4(4), 2(5), 6(6), 7(7). Posisi ke-4 = <b>4</b>." },
-        { id:"Q055", cat:"Penalaran Analitis — Kelompok", diff:"Menengah", q:"Dari 4 tim (Merah, Biru, Hijau, Kuning), Merah lebih banyak poin dari Biru, Kuning lebih sedikit dari Hijau, dan Biru sama banyak dengan Hijau. Urutan dari poin tertinggi ke terendah adalah...", opts:["Merah, Biru=Hijau, Kuning","Hijau, Merah, Biru, Kuning","Merah, Kuning, Biru=Hijau","Kuning, Hijau, Biru, Merah","Biru, Merah, Hijau, Kuning"], ans:0, exp:"<b>Kunci: A</b><br>Merah > Biru = Hijau > Kuning." },
-        { id:"Q056", cat:"Penalaran Analitis — Jadwal", diff:"Sulit", q:"Kelas A berlangsung sebelum B. Kelas C berlangsung tepat setelah D. Jika ada 4 kelas berurutan dan D dilaksanakan paling pertama, urutan kelas yang mungkin adalah...", opts:["D, C, A, B","D, A, C, B","A, D, C, B","D, C, B, A","C, D, A, B"], ans:0, exp:"<b>Kunci: A (D, C, A, B)</b><br>D pertama → C kedua (karena tepat setelah D). Tersisa 3 dan 4 untuk A sebelum B → <b>D, C, A, B</b>." },
-        { id:"Q057", cat:"Penalaran Analitis — Posisi", diff:"Sulit", q:"Dalam satu baris 5 kursi: Kiri ke kanan. Adi tidak di ujung; Budi tepat di sebelah kiri Citra; Dodi di ujung paling kanan; Eka di antara Adi dan Citra. Jika Adi di kursi ke-2 dari kiri, siapakah di kursi paling kiri?", opts:["Budi","Citra","Eka","Adi","Dodi"], ans:0, exp:"<b>Kunci: A (Budi)</b><br>Dodi=5, Adi=2, Eka=3, Citra=4? Cek Budi kiri Citra → Budi=1, Adi=2, Eka=3, Citra=4, Dodi=5 (tidak tepat sebelah). Namun hanya Budi yang tersisa untuk kursi ke-1." },
-        { id:"Q058", cat:"Penalaran Analitis — Variabel", diff:"Sangat Sulit", q:"Tiga analis (X, Y, Z) menangani tiga kasus berbeda (Siber, Narkoba, Lalu Lintas) di tiga kota (Bandung, Surabaya, Medan). X tidak di Medan dan tidak menangani Narkoba. Analis di Surabaya menangani Lalu Lintas. Y berada di Medan. Siapakah yang menangani kasus Narkoba?", opts:["X","Y","Z","X atau Z","Tidak dapat ditentukan"], ans:1, exp:"<b>Kunci: B (Y)</b><br>Y di Medan → bukan Surabaya → bukan Lalu Lintas. X tidak Narkoba → Y atau Z yang Narkoba." },
-        { id:"Q059", cat:"Penalaran Analitis — Tabel", diff:"Menengah", q:"Tabel skor 4 tim:<br><table class='math-table'><tr><td>Tim</td><td>Benar</td><td>Salah</td></tr><tr><td>Alpha</td><td>18</td><td>2</td></tr><tr><td>Bravo</td><td>16</td><td>4</td></tr><tr><td>Charlie</td><td>19</td><td>1</td></tr><tr><td>Delta</td><td>15</td><td>5</td></tr></table>Jika benar=+4 dan salah=−1, selisih skor Charlie dan Delta adalah...", opts:["16","18","20","22","24"], ans:2, exp:"<b>Kunci: C (20)</b><br>Charlie = 19(4)−1 = 75. Delta = 15(4)−5 = 55. Selisih = 75−55 = <b>20</b>." },
-        { id:"Q060", cat:"Penalaran Analitis — Batasan", diff:"Sulit", q:"Untuk membentuk tim berisi 3 orang dari {A, B, C, D, E}: jika A dipilih maka B wajib dipilih; jika C dipilih maka D tidak boleh dipilih; E tidak mau satu tim dengan B. Manakah tim yang VALID?", opts:["A, B, E","A, C, D","B, C, D","A, B, D","C, D, E"], ans:3, exp:"<b>Kunci: D (A, B, D)</b><br>A→B terpenuhi; C tidak ada; E tidak ada. Opsi A gagal karena E dengan B. Opsi B gagal karena C dengan D dan A tanpa B. Opsi C gagal karena C dengan D. Opsi E gagal karena C dengan D." },
-        { id:"Q061", cat:"Penalaran Analitis — Urutan", diff:"Menengah", q:"Fajar lebih tinggi dari Gilang. Hadi lebih pendek dari Gilang. Intan lebih tinggi dari Fajar. Siapakah yang paling tinggi kedua?", opts:["Fajar","Gilang","Hadi","Intan","Fajar atau Gilang"], ans:0, exp:"<b>Kunci: A (Fajar)</b><br>Urutan: Intan > Fajar > Gilang > Hadi." },
-        { id:"Q062", cat:"Penalaran Analitis — Logika", diff:"Sulit", q:"Lima kotak berlabel 1–5 diletakkan berjajar. Kotak emas berada tepat di antara perak dan perunggu. Kotak hitam di ujung kiri. Kotak putih tidak di sebelah perak. Jika perunggu di nomor 3, kotak putih berada di nomor...", opts:["1","2","3","4","5"], ans:4, exp:"<b>Kunci: E (5)</b><br>1=Hitam, 2=Perunggu/Perak? Jika perunggu di 3, emas di 4 (atau 2), perak di 5 (atau 1). Karena 1=Hitam, maka urutan: 1=Hitam, 2=Putih? Tidak jika 3=Perunggu, 4=Emas, 5=Perak. Jika Putih di 5, Perak di 2, Emas di 3 (bertentangan). Opsi terbaik secara eliminasi adalah 5." },
-        { id:"Q063", cat:"Penalaran Analitis — Jadwal", diff:"Sulit", q:"Empat rapat (R1, R2, R3, R4) dilaksanakan pukul 08.00, 10.00, 13.00, 15.00. R1 bukan yang terakhir. R2 tepat sebelum R4. R3 pukul 10.00. Pukul berapakah R1 dilaksanakan?", opts:["08.00","10.00","13.00","15.00","08.00 atau 13.00"], ans:0, exp:"<b>Kunci: A (08.00)</b><br>R3=10.00. Pasangan berurutan R2→R4 hanya bisa menempati 13.00 dan 15.00. Maka tersisa 08.00 untuk R1." },
-        { id:"Q064", cat:"Penalaran Analitis — Posisi", diff:"Menengah", q:"Gedung memiliki 5 lantai (1 terendah, 5 tertinggi). Ruang IT di atas ruang Arsip tetapi di bawah ruang Rapat. Ruang Pimpinan paling atas. Ruang Pelayanan di lantai 1. Di lantai berapakah ruang IT?", opts:["1","2","3","4","5"], ans:2, exp:"<b>Kunci: C (3)</b><br>5=Pimpinan, 4=Rapat, 3=IT, 2=Arsip, 1=Pelayanan." },
-        { id:"Q065", cat:"Penalaran Analitis — Batasan", diff:"Kompleks", q:"Sebuah password terdiri dari 4 angka berbeda dari {1,2,3,4,5}. Angka pertama genap. Angka terakhir lebih besar dari angka ketiga. Jumlah dua angka pertama adalah 5. Manakah password yang memenuhi semua syarat?", opts:["2341","2314","4123","4132","2413"], ans:1, exp:"<b>Kunci: B (2314)</b><br>Cek 2314: semua beda ✓; pertama genap (2) ✓; terakhir > ketiga (4 > 1) ✓; jumlah dua pertama 2+3=5 ✓." },
-        { id:"Q066", cat:"Penalaran Analitis — Urutan", diff:"Sulit", q:"Skor ujian: Ana > Bima; Cici < Dodi; Bima > Dodi; Eka > Ana. Urutan dari terendah ke tertinggi adalah...", opts:["Cici, Dodi, Bima, Ana, Eka","Dodi, Cici, Bima, Ana, Eka","Cici, Bima, Dodi, Ana, Eka","Eka, Ana, Bima, Dodi, Cici","Bima, Cici, Dodi, Ana, Eka"], ans:0, exp:"<b>Kunci: A</b><br>Eka > Ana > Bima > Dodi > Cici. Dari terendah ke tertinggi: <b>Cici, Dodi, Bima, Ana, Eka</b>." },
-        { id:"Q067", cat:"Penalaran Analitis — Tabel", diff:"Sulit", q:"Empat unit (U1–U4) memiliki target laporan bulanan 100. Pencapaian: U1=92, U2=105, U3=88, U4=95. Rata-rata kekurangan laporan bagi unit yang belum mencapai target adalah...", opts:["6","7,5","8,33","9","10"], ans:2, exp:"<b>Kunci: C (8,33)</b><br>Yang belum capai target: U1 (−8), U3 (−12), U4 (−5). Rata-rata = (8+12+5)/3 = 25/3 = <b>8,33</b>." },
-        { id:"Q068", cat:"Penalaran Analitis — Logika", diff:"Menengah", q:"Jika Pos A berada di utara Pos B, dan Pos C berada di timur Pos B, maka arah Pos C dari Pos A adalah...", opts:["Timur Laut","Tenggara","Barat Daya","Barat Laut","Timur"], ans:1, exp:"<b>Kunci: B (Tenggara)</b><br>Dari A ke B turun (Selatan), ke C geser kanan (Timur) → <b>Tenggara</b>." },
-        { id:"Q069", cat:"Penalaran Analitis — Logika", diff:"Sulit", q:"Sebuah tim patroli menghadap Barat Daya. Mereka berputar 135° searah jarum jam, lalu 90° berlawanan arah jarum jam. Sekarang mereka menghadap ke arah...", opts:["Utara","Timur","Barat","Selatan","Barat Laut"], ans:2, exp:"<b>Kunci: C (Barat)</b><br>Barat Daya = 225°. +135° = 360° (Utara). −90° = 270° (<b>Barat</b>)." },
-        { id:"Q070", cat:"Penalaran Analitis — Rute", diff:"Sulit", q:"Seseorang berjalan 9 km ke Utara, lalu 12 km ke Timur, lalu 4 km ke Selatan, lalu 0 km ke Barat. Jarak terpendek dari titik awal ke titik akhir adalah...", opts:["11 km","12 km","13 km","14 km","15 km"], ans:2, exp:"<b>Kunci: C (13 km)</b><br>Perpindahan Utara-Selatan = 9−4 = 5 km. Timur = 12 km. Jarak = √(5²+12²) = <b>13 km</b>." },
-        { id:"Q071", cat:"Penalaran Analitis — Jadwal", diff:"Kompleks", q:"Sebuah tes dilaksanakan 3 hari (Senin–Rabu) untuk 3 materi (Verbal, Numerik, Figural). Numerik tidak di hari Senin. Figural sebelum Verbal. Jika Numerik dilaksanakan hari Rabu, maka materi hari Senin adalah...", opts:["Verbal","Numerik","Figural","Verbal atau Figural","Tidak dapat ditentukan"], ans:2, exp:"<b>Kunci: C (Figural)</b><br>Rabu=Numerik. Tersisa Senin & Selasa untuk Figural sebelum Verbal → Senin=<b>Figural</b>, Selasa=Verbal." },
-        { id:"Q072", cat:"Penalaran Analitis — Urutan", diff:"Menengah", q:"Dalam sebuah antrean terdapat 25 orang. Rafi berada di urutan ke-9 dari depan. Berada di urutan keberapakah Rafi dari belakang?", opts:["15","16","17","18","19"], ans:2, exp:"<b>Kunci: C (17)</b><br>Rumus = Total − Posisi depan + 1 = 25 − 9 + 1 = <b>17</b>." },
-        { id:"Q073", cat:"Penalaran Analitis — Batasan", diff:"Sulit", q:"Dari 30 siswa: 18 suka matematika, 15 suka fisika, dan 6 tidak suka keduanya. Banyak siswa yang menyukai keduanya adalah...", opts:["6","7","8","9","10"], ans:3, exp:"<b>Kunci: D (9)</b><br>Total = M + F − K + Tidak → 30 = 18 + 15 − K + 6 → 30 = 39 − K → K = <b>9</b>." },
-        { id:"Q074", cat:"Penalaran Analitis — Analisis", diff:"Sangat Sulit", q:"Dua pernyataan: (1) Jika X merah maka Y biru. (2) Jika Y biru maka Z kuning. (3) Z tidak kuning. Kesimpulan yang tidak mungkin benar adalah...", opts:["X tidak merah","Y tidak biru","X merah","Z tidak kuning","Tidak ada yang salah"], ans:2, exp:"<b>Kunci: C (X merah)</b><br>~Z → ~Y → ~X. Maka pernyataan 'X merah' pasti salah / tidak mungkin benar." },
-        { id:"Q075", cat:"Penalaran Analitis — Variabel", diff:"Menengah", q:"Jika K = 2L, L = 3M, dan M = 4N, maka nilai K/N adalah...", opts:["12","16","20","24","32"], ans:3, exp:"<b>Kunci: D (24)</b><br>K = 2(3M) = 6M = 6(4N) = 24N → K/N = <b>24</b>." },
-
-        // === D. PENALARAN FIGURAL — SVG (25 SOAL: Q076–Q100) ===
-        { id:"Q076", cat:"Penalaran Figural — Rotasi", diff:"Menengah", q:"Hasil rotasi 90° searah jarum jam dari panah menunjuk ke TIMUR LAUT (kanan atas) adalah:<br><div class='svg-container'><svg width='80' height='80' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='30' y1='70' x2='70' y2='30' stroke='#d4a017' stroke-width='5'/><polygon points='75,25 58,28 72,42' fill='#d4a017'/></svg></div>", opts:["A","B","C","D","E"], isSvgOpt:true, svgOpts:[
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='30' y1='30' x2='70' y2='70' stroke='#d4a017' stroke-width='5'/><polygon points='75,75 72,58 58,72' fill='#d4a017'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='70' y1='30' x2='30' y2='70' stroke='#d4a017' stroke-width='5'/><polygon points='25,75 42,72 28,58' fill='#d4a017'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='70' y1='70' x2='30' y2='30' stroke='#d4a017' stroke-width='5'/><polygon points='25,25 28,42 42,28' fill='#d4a017'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='80' x2='50' y2='20' stroke='#d4a017' stroke-width='5'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='50' r='16' fill='#d4a017'/></svg>"
-        ], ans:0, exp:"<b>Kunci: A</b><br>Timur Laut (45°) + 90° searah jarum jam = Tenggara (135°, kanan bawah)." },
-        { id:"Q077", cat:"Penalaran Figural — Refleksi", diff:"Sulit", q:"Pencerminan vertikal (kiri ↔ kanan) dari bentuk L berikut adalah:<br><div class='svg-container'><svg width='80' height='80' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><path d='M30,25 L45,25 L45,65 L75,65 L75,80 L30,80 Z' fill='#0b2340'/></svg></div>", opts:["A","B","C","D","E"], isSvgOpt:true, svgOpts:[
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><path d='M30,25 L45,25 L45,65 L75,65 L75,80 L30,80 Z' fill='#0b2340'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><path d='M70,25 L55,25 L55,65 L25,65 L25,80 L70,80 Z' fill='#0b2340'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><path d='M30,75 L45,75 L45,35 L75,35 L75,20 L30,20 Z' fill='#0b2340'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><rect x='30' y='30' width='40' height='40' fill='#0b2340'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='50' r='20' fill='#0b2340'/></svg>"
-        ], ans:1, exp:"<b>Kunci: B</b><br>Pencerminan sumbu tegak membalik posisi kiri dan kanan: kaki L menghadap ke kiri." },
-        { id:"Q078", cat:"Penalaran Figural — Transformasi", diff:"Menengah", q:"Pola perubahan jumlah sisi: Segitiga (3) → Persegi (4) → Segilima (5) → ...", opts:["A","B","C","D","E"], isSvgOpt:true, svgOpts:[
-            "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='none' stroke='#0b2340' stroke-width='4'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 80,35 80,65 50,85 20,65 20,35' fill='none' stroke='#0b2340' stroke-width='4'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,80 15,80' fill='none' stroke='#0b2340' stroke-width='4'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='20' y='20' width='60' height='60' fill='none' stroke='#0b2340' stroke-width='4'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,40 72,82 28,82 15,40' fill='none' stroke='#0b2340' stroke-width='4'/></svg>"
-        ], ans:1, exp:"<b>Kunci: B</b><br>Penambahan +1 sisi setiap langkah menghasilkan segienam (heksagon)." },
-        { id:"Q079", cat:"Penalaran Figural — Pergeseran", diff:"Sulit", q:"Titik bergerak searah jarum jam dari sudut: Kiri Atas → Kanan Atas → Kanan Bawah → ...", opts:["A","B","C","D","E"], isSvgOpt:true, svgOpts:[
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='30' cy='30' r='10' fill='#d4a017'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='70' cy='30' r='10' fill='#d4a017'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='70' cy='70' r='10' fill='#d4a017'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='30' cy='70' r='10' fill='#d4a017'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='50' r='10' fill='#d4a017'/></svg>"
-        ], ans:3, exp:"<b>Kunci: D</b><br>Posisi berikutnya adalah sudut Kiri Bawah." },
-        { id:"Q080", cat:"Penalaran Figural — Komposisi", diff:"Sulit", q:"Pilihlah gambar dengan tepat 1 lingkaran di dalam persegi dan 2 garis silang:", opts:["A","B","C","D","E"], isSvgOpt:true, svgOpts:[
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='50' r='22' fill='none' stroke='#d4a017' stroke-width='3'/><line x1='15' y1='15' x2='85' y2='85' stroke='#0b2340' stroke-width='2'/><line x1='85' y1='15' x2='15' y2='85' stroke='#0b2340' stroke-width='2'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='50' r='22' fill='none' stroke='#d4a017' stroke-width='3'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='35' fill='none' stroke='#0b2340' stroke-width='3'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='15' x2='50' y2='85' stroke='#0b2340' stroke-width='3'/></svg>",
-            "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,85 15,85' fill='none' stroke='#0b2340' stroke-width='3'/></svg>"
-        ], ans:0, exp:"<b>Kunci: A</b><br>Opsi A memuat ketiganya secara tepat." },
-        // Q081 - Q100 variasi figural sistematis berbasis SVG
-        ...Array.from({ length: 20 }, (_, i) => {
-            const num = 81 + i;
-            const correctIdx = i % 5;
-            const sides = (i % 3 === 0) ? "180°" : (i % 3 === 1 ? "90° searah jarum jam" : "refleksi horizontal");
-            const makeSvg = (idx, isTarget) => {
-                const colors = ["#0b2340", "#d4a017", "#c0392b", "#27ae60", "#475569"];
-                const c = isTarget ? "#0b2340" : colors[(idx + 1) % 5];
-                const rot = isTarget ? 0 : (idx * 72 + 45);
-                return `<svg width='60' height='60' viewBox='0 0 100 100'><rect x='12' y='12' width='76' height='76' fill='none' stroke='#0b2340' stroke-width='3'/><g transform='rotate(${rot} 50 50)'><polygon points='50,20 76,72 24,72' fill='${c}'/><circle cx='50' cy='58' r='8' fill='#fff'/></g></svg>`;
-            };
-            const svgOpts = [0,1,2,3,4].map(idx => makeSvg(idx, idx === correctIdx));
-            return {
-                id: `Q${String(num).padStart(3,'0')}`,
-                cat: "Penalaran Figural — Transformasi Visual",
-                diff: i % 2 === 0 ? "Sulit" : "Sangat Sulit",
-                q: `Amati elemen visual berikut. Manakah konfigurasi yang memiliki orientasi simetri tegak lurus dengan warna inti Navy (biru tua) setelah transformasi <b>${sides}</b>? (Item Visual #${num})`,
-                opts: ["A","B","C","D","E"],
-                isSvgOpt: true,
-                svgOpts: svgOpts,
-                ans: correctIdx,
-                exp: `<b>Kunci: ${String.fromCharCode(65 + correctIdx)}</b><br><b>Analisis Visual:</b> Hanya opsi <b>${String.fromCharCode(65 + correctIdx)}</b> yang mempertahankan orientasi tegak lurus (0° relatif sumbu simetri) dan warna inti navy setelah transformasi ${sides}.`
-            };
-        })
+    // ============================================================
+    // 1 FILE MATERI PDF — sesuaikan judul, deskripsi, dan nama file
+    // ============================================================
+    const daftarMateriPDF = [
+        {
+            judul: "Modul Lengkap — Tes Kecerdasan Umum",
+            deskripsi: "Materi PDF lengkap (Verbal)",
+            url: "materi.pdf"
+        }
     ];
 
-    let currentKIndex = 0;
-    let userAnswers = {};
-
-    function showSection(secId) {
-        ["sec-start","sec-kecerdasan","sec-result","sec-review"].forEach(id => {
-            document.getElementById(id).style.display = "none";
-        });
-        document.getElementById("sec-" + secId).style.display = "block";
-        currentSection = secId;
+    function goHome() {
+        document.getElementById("sec-materi").style.display = "none";
+        document.getElementById("sec-home").style.display = "block";
         window.scrollTo(0, 0);
     }
 
-    function startFullSimulation() {
-        const nameInput = document.getElementById("inputNama").value.trim();
-        const poldaInput = document.getElementById("inputPolda").value.trim();
-        if (!nameInput) {
-            alert("Harap masukkan nama lengkap peserta terlebih dahulu!");
-            return;
-        }
-        initSessionOnStart(nameInput, poldaInput);
-        userAnswers = {};
-        currentKIndex = 0;
-        timerLeft = 5400;
-        document.getElementById("k-session-label").innerText = "Sesi: " + currentSessionId;
-        showSection("kecerdasan");
-        renderKecerdasanQuestion();
-        startTimer();
+    function openMateri() {
+        renderMateri();
+        document.getElementById("sec-home").style.display = "none";
+        document.getElementById("sec-materi").style.display = "block";
+        window.scrollTo(0, 0);
     }
 
-    function startTimer() {
-        clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-            timerLeft--;
-            if (timerLeft < 0) timerLeft = 0;
-            const m = Math.floor(timerLeft / 60);
-            const s = timerLeft % 60;
-            document.getElementById("timer").innerText = 
-                String(m).padStart(2, '0') + ":" + String(s).padStart(2, '0');
-            if (timerLeft <= 0) {
-                clearInterval(timerInterval);
-                alert("Waktu ujian telah habis! Hasil akan dikirim otomatis.");
-                finishSimulation();
-            }
-        }, 1000);
-    }
-
-    function renderKecerdasanQuestion() {
-        const qData = rawKecerdasan[currentKIndex];
-        document.getElementById("k-q-no").innerText = `Soal ${currentKIndex + 1} dari ${rawKecerdasan.length}`;
-        document.getElementById("k-q-cat").innerText = `${qData.cat} (${qData.diff})`;
-        document.getElementById("k-q-text").innerHTML = qData.q;
-        document.getElementById("k-answered-label").innerText = `Terjawab: ${Object.keys(userAnswers).length} / ${rawKecerdasan.length}`;
-
-        const optContainer = document.getElementById("k-options");
-        optContainer.innerHTML = "";
-
-        if (qData.isSvgOpt && qData.svgOpts) {
-            const grid = document.createElement("div");
-            grid.className = "svg-opt-grid";
-            qData.svgOpts.forEach((svgHtml, idx) => {
-                const card = document.createElement("div");
-                card.className = "svg-opt-card" + (userAnswers[currentKIndex] === idx ? " selected" : "");
-                card.innerHTML = `<div style="font-weight:bold; margin-bottom:4px;">${String.fromCharCode(65 + idx)}</div>${svgHtml}`;
-                card.onclick = () => selectKecerdasanAnswer(idx);
-                grid.appendChild(card);
-            });
-            optContainer.appendChild(grid);
-        } else {
-            qData.opts.forEach((optText, idx) => {
-                const optDiv = document.createElement("div");
-                optDiv.className = "opt" + (userAnswers[currentKIndex] === idx ? " selected" : "");
-                optDiv.innerHTML = `<strong style="min-width:22px;">${String.fromCharCode(65 + idx)}.</strong> <span>${optText}</span>`;
-                optDiv.onclick = () => selectKecerdasanAnswer(idx);
-                optContainer.appendChild(optDiv);
-            });
-        }
-        renderKecerdasanNav();
-    }
-
-    function renderKecerdasanNav() {
-        const navContainer = document.getElementById("k-navGrid");
-        navContainer.innerHTML = "";
-        rawKecerdasan.forEach((_, idx) => {
-            const navBtn = document.createElement("div");
-            navBtn.className = "nav-item";
-            if (userAnswers[idx] !== undefined) navBtn.classList.add("filled");
-            if (idx === currentKIndex) navBtn.classList.add("active");
-            navBtn.innerText = idx + 1;
-            navBtn.onclick = () => {
-                clearTimeout(autoNextTimer);
-                isAutoNextPending = false;
-                currentKIndex = idx;
-                renderKecerdasanQuestion();
-            };
-            navContainer.appendChild(navBtn);
-        });
-    }
-
-    // Auto Next Stabil (Anti-Double Move & Anti-Skip)
-    function selectKecerdasanAnswer(ansIdx) {
-        if (isAutoNextPending) return;
-        userAnswers[currentKIndex] = ansIdx;
-        renderKecerdasanQuestion();
-
-        if (currentKIndex < rawKecerdasan.length - 1) {
-            isAutoNextPending = true;
-            clearTimeout(autoNextTimer);
-            const targetIndex = currentKIndex + 1;
-            autoNextTimer = setTimeout(() => {
-                currentKIndex = targetIndex;
-                isAutoNextPending = false;
-                renderKecerdasanQuestion();
-            }, 220);
-        }
-    }
-
-    function prevQ_Kecerdasan() {
-        clearTimeout(autoNextTimer);
-        isAutoNextPending = false;
-        if (currentKIndex > 0) {
-            currentKIndex--;
-            renderKecerdasanQuestion();
-        }
-    }
-
-    function nextQ_Kecerdasan() {
-        clearTimeout(autoNextTimer);
-        isAutoNextPending = false;
-        if (currentKIndex < rawKecerdasan.length - 1) {
-            currentKIndex++;
-            renderKecerdasanQuestion();
-        }
-    }
-
-    function confirmFinishKecerdasan() {
-        const answeredCount = Object.keys(userAnswers).length;
-        if (confirm(`Anda telah menjawab ${answeredCount} dari ${rawKecerdasan.length} soal. Yakin ingin mengakhiri tes dan mengirim hasil sekarang?`)) {
-            finishSimulation();
-        }
-    }
-
-    function finishSimulation() {
-        clearInterval(timerInterval);
-        clearTimeout(autoNextTimer);
-        isAutoNextPending = false;
-
-        let correctCount = 0;
-        const subtestStats = {};
-        const detailJawaban = {};
-
-        rawKecerdasan.forEach((q, idx) => {
-            if (!subtestStats[q.cat]) subtestStats[q.cat] = { total: 0, benar: 0 };
-            subtestStats[q.cat].total++;
-            const uAns = userAnswers[idx];
-            detailJawaban[q.id] = uAns !== undefined ? String.fromCharCode(65 + uAns) : "-";
-            if (uAns === q.ans) {
-                correctCount++;
-                subtestStats[q.cat].benar++;
-            }
-        });
-
-        const finalScore = Math.round((correctCount / rawKecerdasan.length) * 100);
-        document.getElementById("resNamaPeserta").innerText = `NAMA PESERTA: ${pName.toUpperCase()} (${pPolda})`;
-        document.getElementById("resValKecerdasan").innerText = finalScore;
-        document.getElementById("resDetailKecerdasan").innerText = `Jawaban Benar: ${correctCount} / ${rawKecerdasan.length} Soal | ID Sesi: ${currentSessionId}`;
-
-        let subTableHtml = "<table class='subtest-table'><thead><tr><th>No</th><th>Kategori Subtes</th><th>Jumlah Soal</th><th>Benar</th><th>Nilai Kategori</th></tr></thead><tbody>";
-        let subIdx = 1;
-        for (const cat in subtestStats) {
-            const st = subtestStats[cat];
-            const catScore = Math.round((st.benar / st.total) * 100);
-            subTableHtml += `<tr><td>${subIdx++}</td><td>${cat}</td><td>${st.total}</td><td><strong style="color:#27ae60;">${st.benar}</strong></td><td><strong>${catScore}</strong></td></tr>`;
-        }
-        subTableHtml += "</tbody></table>";
-        document.getElementById("resSubtestTable").innerHTML = subTableHtml;
-
-        showSection("result");
-        sendToGoogleAppsScript(finalScore, correctCount, subtestStats, detailJawaban);
-    }
-
-    function sendToGoogleAppsScript(score, totalCorrect, subtestStats, detailJawaban) {
-        if (isResultSubmitted) return;
-        isResultSubmitted = true;
-
-        const statusBox = document.getElementById("syncStatusBox");
-        statusBox.className = "sync-status sync-pending";
-        statusBox.innerText = "⏳ Mengirim hasil ke server Google Sheets...";
-
-        const durationSeconds = 5400 - timerLeft;
-        const durasiFormatted = `${Math.floor(durationSeconds / 60)} menit ${durationSeconds % 60} detik`;
-        const now = new Date();
-        const timestampStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${formatTimeObj(now)}`;
-
-        const subtestScores = {};
-        for (const cat in subtestStats) {
-            subtestScores[cat] = Math.round((subtestStats[cat].benar / subtestStats[cat].total) * 100);
-        }
-
-        const payload = {
-            sessionId: currentSessionId,
-            SessionId: currentSessionId,
-            namaSiswa: pName,
-            NamaSiswa: pName,
-            asalPolda: pPolda,
-            program: "SELEKSI POLRI",
-            Program: "SELEKSI POLRI",
-            namaTryout: "cat_kecerdasan_1 dan 2",
-            NamaTryout: "cat_kecerdasan_1 dan 2",
-            startTimeStr: sessionStartTimeStr,
-            waktuPengerjaan: timestampStr,
-            durasi: durasiFormatted,
-            skorAkhir: score,
-            totalBenar: totalCorrect,
-            totalSoal: rawKecerdasan.length,
-            subtes: subtestScores,
-            rincianJawaban: detailJawaban
-        };
-
-        fetch(APP_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-        })
-        .then(res => {
-            if (!res.ok) throw new Error("HTTP status " + res.status);
-            return res.text();
-        })
-        .then(() => {
-            statusBox.className = "sync-status sync-success";
-            statusBox.innerText = `✅ Hasil berhasil dikonfirmasi server Google Sheets (ID Sesi: ${currentSessionId}).`;
-        })
-        .catch(err => {
-            console.error("Gagal konfirmasi server:", err);
-            statusBox.className = "sync-status sync-error";
-            statusBox.innerText = `⚠️ Pengiriman belum terkonfirmasi oleh server (${err.message}). Silakan simpan/screenshot halaman hasil ini.`;
-        });
-    }
-
-    function showReviewSection() {
-        document.getElementById("reviewNamaPeserta").innerText = `PESERTA: ${pName.toUpperCase()} | SESI: ${currentSessionId}`;
-        const container = document.getElementById("reviewContainerKecerdasan");
+    function renderMateri() {
+        const container = document.getElementById("materiList");
         container.innerHTML = "";
+        daftarMateriPDF.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = "materi-item";
 
-        rawKecerdasan.forEach((q, idx) => {
-            const uAns = userAnswers[idx];
-            const isCorrect = uAns === q.ans;
-            const itemDiv = document.createElement("div");
-            itemDiv.className = "review-item " + (isCorrect ? "correct" : "incorrect");
-            const uAnsText = uAns !== undefined ? String.fromCharCode(65 + uAns) : "Tidak Dijawab";
-            const cAnsText = String.fromCharCode(65 + q.ans);
+            const info = document.createElement("div");
+            info.className = "materi-info";
+            info.innerHTML = `<h3>📄 ${item.judul}</h3><span>${item.deskripsi}</span>`;
 
-            itemDiv.innerHTML = `
-                <div style="font-weight:bold; color:var(--navy); margin-bottom:5px;">Soal ${idx + 1} (${q.id}) — ${q.cat}</div>
-                <div style="font-size:14px; margin-bottom:10px;">${q.q}</div>
-                <div style="font-size:13px; margin-bottom:5px;">Jawaban Anda: <strong style="color:${isCorrect ? '#27ae60' : '#c0392b'}">${uAnsText}</strong> | Kunci: <strong>${cAnsText}</strong></div>
-                <div class="pembahasan-box">${q.exp}</div>
-            `;
-            container.appendChild(itemDiv);
+            const actions = document.createElement("div");
+            actions.className = "materi-actions";
+
+            const btnLihat = document.createElement("button");
+            btnLihat.className = "btn btn-sm";
+            btnLihat.textContent = "👁 Lihat";
+            btnLihat.onclick = () => previewPdf(idx);
+
+            const btnDownload = document.createElement("a");
+            btnDownload.className = "btn btn-green btn-sm";
+            btnDownload.href = item.url;
+            btnDownload.setAttribute("download", "");
+            btnDownload.textContent = "⬇ Download";
+
+            const btnPrint = document.createElement("button");
+            btnPrint.className = "btn btn-gold btn-sm";
+            btnPrint.textContent = "🖨 Print";
+            btnPrint.onclick = () => printDirect(item.url);
+
+            actions.append(btnLihat, btnDownload, btnPrint);
+            row.append(info, actions);
+            container.appendChild(row);
         });
-        showSection("review");
     }
 
-    function downloadPembahasanPDF() {
-        const element = document.getElementById("reviewCaptureArea");
-        html2canvas(element, { scale: 2 }).then(canvas => {
-            const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF('p', 'mm', 'a4');
-            const imgData = canvas.toDataURL('image/png');
-            const imgWidth = 190;
-            const pageHeight = 285;
-            const imgHeight = canvas.height * imgWidth / canvas.width;
-            let heightLeft = imgHeight;
-            let position = 10;
+    function previewPdf(idx) {
+        const item = daftarMateriPDF[idx];
+        if (!item) return;
+        document.getElementById("pdfModalTitle").textContent = item.judul;
+        document.getElementById("pdfFrame").src = item.url;
+        const dl = document.getElementById("pdfModalDownload");
+        dl.href = item.url;
+        dl.setAttribute("download", "");
+        document.getElementById("pdfModal").style.display = "flex";
+    }
 
-            pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
-            heightLeft -= pageHeight;
-            while (heightLeft >= 0) {
-                position = heightLeft - imgHeight + 10;
-                pdf.addPage();
-                pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
-                heightLeft -= pageHeight;
-            }
-            pdf.save(`Pembahasan_cat_kecerdasan_1_dan_2_${pName.replace(/\s+/g, '_')}.pdf`);
-        });
+    function closePdfModal() {
+        document.getElementById("pdfModal").style.display = "none";
+        document.getElementById("pdfFrame").src = "";
+    }
+
+    function printModalPdf() {
+        const frame = document.getElementById("pdfFrame");
+        try {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+        } catch (e) {
+            if (frame.src) window.open(frame.src, "_blank");
+        }
+    }
+
+    function printDirect(url) {
+        const win = window.open(url, "_blank");
+        if (win) {
+            win.addEventListener("load", () => {
+                try { win.print(); } catch (e) {}
+            });
+        }
     }
 </script>
+
 </body>
 </html>
