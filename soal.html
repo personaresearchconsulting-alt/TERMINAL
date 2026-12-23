@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id" oncontextmenu="return false" onselectstart="return false">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>TES KECERDASAN LOGIKA VERBAL (100 SOAL) — PERSONA CLASS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #0b2340;
+            --gold: #d4a017;
+            --gray: #f1f5f9;
+            --bg-soft: #e2e8f0;
+            --danger: #c0392b;
+            --btn-shadow: #cbd5e1;
+        }
+        * { box-sizing: border-box; }
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Inter', 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+            background-color: var(--bg-soft);
+            color: #071130;
+            margin: 0;
+            padding: 0;
+        }
+        input, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        .opt-card {
+            transition: all 0.14s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .opt-card:hover {
+            border-color: var(--navy);
+            background-color: #f8fafc;
+        }
+        .opt-card.selected {
+            border-color: var(--navy);
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 2px var(--navy);
+        }
+        @keyframes pulse-warn {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .timer-warn {
+            animation: pulse-warn 1s infinite;
+            color: #ef4444 !important;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER UTAMA -->
+    <header style="background-color:#0b2340; border-bottom:4px solid #d4a017;" class="text-white sticky top-0 z-40 shadow-md no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span style="background-color:#d4a017; color:#0b2340;" class="text-[11px] font-black px-2.5 py-0.5 rounded">
+                        PERSONA CLASS • PRC
+                    </span>
+                    <h1 class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight font-['Inter']">
+                        TES KECERDASAN LOGIKA VERBAL — 100 SOAL
+                    </h1>
+                </div>
+                <p style="color:#d4a017;" class="text-[11px] font-semibold mt-0.5 font-['Inter']">
+                    Persona Class — Test Preparation &amp; Selection • 30 Kategori Verbal • AUTONEXT • Integrasi Google Sheets
+                </p>
+            </div>
+            <div class="flex items-center gap-2.5 font-['Inter']">
+                <span id="headerSubtestBadge" class="hidden bg-slate-800 border border-slate-600 text-xs font-bold px-3 py-1.5 rounded-full text-slate-100">
+                    SIAP
+                </span>
+                <div id="globalTimerBox" style="border-color: rgba(212,160,23,0.45); color:#d4a017;" class="bg-slate-950 border px-3.5 py-1.5 rounded-lg font-mono text-base sm:text-lg font-extrabold">
+                    SIAP
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODAL KONFIRMASI KUSTOM -->
+    <div id="customModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4 font-['Inter']">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-black text-lg">!</div>
+                <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Konfirmasi</h3>
+            </div>
+            <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+            <div class="flex justify-end gap-2.5">
+                <button id="modalCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    Batal
+                </button>
+                <button id="modalConfirmBtn" type="button" style="background-color:#0b2340;" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white hover:opacity-95 transition">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-5 py-6">
+
+        <!-- 1. HALAMAN LOGIN -->
+        <section id="secLogin" class="max-w-xl mx-auto font-['Inter']">
+            <div style="border-top: 6px solid #0b2340;" class="bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <span style="background-color:#fef3c7; color:#0b2340; border-color:#d4a017;" class="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                        PERSONA CLASS — TEST PREPARATION &amp; SELECTION
+                    </span>
+                    <h2 style="color:#0b2340;" class="text-xl sm:text-2xl font-black">
+                        TES KECERDASAN LOGIKA VERBAL
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        100 Soal Pilihan Ganda (A–E) • 30 Kategori Penalaran Verbal • Waktu 90 Menit • Sistem CAT dengan AUTONEXT
+                    </p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label for="username" class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">
+                            Nama Lengkap Peserta *
+                        </label>
+                        <input type="text" id="username" placeholder="Masukkan Nama Lengkap Anda..." autocomplete="off"
+                               class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none text-sm sm:text-base font-semibold text-center" />
+                    </div>
+                </div>
+
+                <div id="loginErrorMsg" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-center"></div>
+
+                <button type="button" id="btnLogin" onclick="startSimulation()" style="background-color:#0b2340;"
+                        class="w-full py-4 rounded-xl hover:opacity-95 text-white font-black text-base shadow-lg transition tracking-wide">
+                    MULAI UJIAN (100 SOAL) →
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. BAR STATUS PESERTA -->
+        <div id="examProgressBar" class="hidden mb-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print font-['Inter']">
+            <div class="flex items-center gap-2 flex-wrap text-xs font-extrabold">
+                <span class="px-3 py-1.5 rounded-lg text-white" style="background-color:#0b2340;">TES KECERDASAN LOGIKA VERBAL (100 Soal)</span>
+                <span id="progressPctBadge" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900">Progres: 0%</span>
+            </div>
+            <div class="text-xs font-bold text-slate-600">
+                Peserta: <span id="activeParticipantName" style="color:#0b2340;" class="font-black">-</span>
+                <span id="activeParticipantCode" class="text-slate-400 font-semibold ml-1"></span>
+            </div>
+        </div>
+
+        <!-- 3. AREA UJIAN CAT (100 SOAL) -->
+        <section id="secCatExam" class="hidden font-['Inter']">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="qBadgeNumber" style="color:#0b2340;" class="text-sm font-black">Soal 1 / 100</span>
+                            <span id="qBadgeCategory" style="background-color:#0b2340;" class="text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">Verbal</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                            Auto-Save Aktif
+                        </span>
+                    </div>
+
+                    <div id="qPromptText" class="text-sm sm:text-base text-slate-900 leading-relaxed font-medium mb-5 whitespace-pre-line"></div>
+
+                    <div id="qOptionsContainer" class="space-y-2.5"></div>
+
+                    <div class="mt-7 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button id="btnPrevQ" type="button" onclick="prevCatQuestion()"
+                                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 text-slate-800 text-xs sm:text-sm font-bold transition">
+                            ← Sebelumnya
+                        </button>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <button id="btnNextQ" type="button" onclick="nextCatQuestion()" style="background-color:#0b2340;"
+                                    class="px-5 py-2.5 rounded-xl hover:opacity-95 text-white text-xs sm:text-sm font-bold transition">
+                                Berikutnya →
+                            </button>
+                            <button id="btnFinishExam" type="button" onclick="confirmFinishExam()"
+                                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold transition">
+                                Selesai &amp; Kirim Hasil ✓
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Navigasi Nomor Soal (1-100) -->
+                <aside class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sticky top-20">
+                    <div class="text-center text-xs font-black text-slate-800 uppercase tracking-wider mb-3">
+                        Navigasi Nomor Soal (1–100)
+                    </div>
+
+                    <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2.5 rounded-xl mb-3">
+                        <span class="text-xs font-bold text-slate-800">Auto-Next Saat Memilih</span>
+                        <input type="checkbox" id="chkAutoNext" checked class="w-4 h-4 accent-slate-900 cursor-pointer" />
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-2.5 rounded-xl border border-slate-200 mb-3 text-xs">
+                        <div>Dijawab: <strong id="countAnswered" class="text-emerald-600">0</strong></div>
+                        <div>Kosong: <strong id="countEmpty" class="text-rose-600">100</strong></div>
+                        <div>Total: <strong id="countTotal">100</strong></div>
+                    </div>
+
+                    <div id="catNavGrid" class="grid grid-cols-10 gap-1.5 mb-4 max-h-72 overflow-y-auto p-1"></div>
+
+                    <div class="flex items-center justify-center gap-4 text-[10px] font-bold text-slate-500 mb-3">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded inline-block" style="background-color:#0b2340;"></span> Dijawab</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span> Belum</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded ring-2 ring-amber-500 bg-white inline-block"></span> Aktif</span>
+                    </div>
+
+                    <button type="button" onclick="confirmFinishExam()"
+                            class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wide shadow transition">
+                        Selesai &amp; Lihat Pembahasan →
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN HASIL AKHIR & PEMBAHASAN LENGKAP -->
+        <section id="secResult" class="hidden font-['Inter']">
+            <div id="captureArea" style="border-top: 6px solid #0b2340;" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 sm:p-8">
+                <div class="text-center border-b-2 border-slate-200 pb-4 mb-5">
+                    <span style="background-color:#fef3c7; color:#0b2340; border-color:#d4a017;" class="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                        PERSONA CLASS — TEST PREPARATION &amp; SELECTION
+                    </span>
+                    <h2 style="color:#0b2340;" class="text-xl sm:text-2xl font-black">LAPORAN HASIL TES KECERDASAN LOGIKA VERBAL</h2>
+                    <p id="resName" style="color:#0b2340;" class="text-lg sm:text-2xl font-black mt-2 uppercase tracking-wide">-</p>
+                    <p id="resMetaInfo" class="text-xs text-slate-500 mt-1">-</p>
+                </div>
+
+                <!-- Ringkasan Skor -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+                    <div style="background-color:#0b2340; border-bottom:4px solid #d4a017;" class="col-span-2 md:col-span-1 text-white rounded-xl p-4 text-center">
+                        <div style="color:#d4a017;" class="text-[11px] font-extrabold uppercase">Skor Akhir</div>
+                        <div id="resScore" style="color:#d4a017;" class="text-3xl font-black my-1">0</div>
+                        <div id="resPct" class="text-[11px] text-slate-300 font-bold">0% Benar</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+                        <div class="text-[11px] font-extrabold text-emerald-800 uppercase">Benar</div>
+                        <div id="resCorrect" class="text-3xl font-black text-emerald-700 my-1">0</div>
+                        <div class="text-[11px] text-emerald-700 font-semibold">dari 100 soal</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-center">
+                        <div class="text-[11px] font-extrabold text-rose-800 uppercase">Salah</div>
+                        <div id="resWrong" class="text-3xl font-black text-rose-700 my-1">0</div>
+                        <div class="text-[11px] text-rose-700 font-semibold">jawaban keliru</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                        <div class="text-[11px] font-extrabold text-slate-600 uppercase">Kosong</div>
+                        <div id="resEmpty" class="text-3xl font-black text-slate-700 my-1">0</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">tidak dijawab</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                        <div class="text-[11px] font-extrabold text-slate-600 uppercase">Durasi</div>
+                        <div id="resDuration" style="color:#0b2340;" class="text-2xl font-black my-1">00:00</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">waktu pengerjaan</div>
+                    </div>
+                </div>
+
+                <!-- Status Pengiriman Google Sheets -->
+                <div id="saveStatus" class="text-center text-xs font-extrabold py-2.5 px-4 rounded-xl bg-slate-50 border border-slate-200 mb-6"></div>
+
+                <!-- Analisis Per Tingkat Kesulitan & Grafik -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+                    <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <h3 style="color:#0b2340;" class="text-xs font-black uppercase mb-3">Capaian Per Tingkat Kesulitan</h3>
+                        <div id="difficultyBreakdown" class="space-y-2.5"></div>
+                    </div>
+                    <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col">
+                        <h3 style="color:#0b2340;" class="text-xs font-black uppercase mb-2">Grafik Distribusi Jawaban</h3>
+                        <div class="relative flex-grow min-h-[200px] bg-white p-3 rounded-xl border border-slate-200">
+                            <canvas id="resultChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi & Ekspor -->
+                <div id="reportActionButtons" class="mb-6 pt-4 border-t border-slate-200 space-y-3 no-print">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button id="btnDownload" type="button" onclick="downloadFullPDF()"
+                                class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow transition">
+                            📥 DOWNLOAD HASIL (PDF)
+                        </button>
+                        <button type="button" onclick="backToMenu()" style="background-color:#0b2340;"
+                                class="py-3.5 px-4 rounded-xl hover:opacity-95 text-white text-sm font-extrabold shadow transition">
+                            🔄 ULANGI TES
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="downloadJsonReport()"
+                                    class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                                ⬇️ Unduh JSON
+                            </button>
+                            <button type="button" onclick="downloadCsvReport()"
+                                    class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                                ⬇️ Unduh CSV
+                            </button>
+                            <button type="button" onclick="copyTextSummary()" style="background-color:#d4a017; color:#0b2340;"
+                                    class="px-3.5 py-2 rounded-lg hover:opacity-95 text-xs font-extrabold">
+                                📋 Salin Ringkasan
+                            </button>
+                            <button type="button" onclick="retrySendToGoogleSheets()"
+                                    class="px-3.5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold">
+                                ↻ Kirim Ulang Sheet
+                            </button>
+                        </div>
+                        <span id="exportToast" class="text-xs font-bold text-emerald-700"></span>
+                    </div>
+                </div>
+
+                <!-- PEMBAHASAN LENGKAP 100 SOAL -->
+                <div class="border-t-2 border-slate-200 pt-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h3 style="color:#0b2340;" class="text-base font-black uppercase">
+                            Pembahasan Lengkap 100 Soal
+                        </h3>
+                        <div class="flex gap-2 no-print">
+                            <button type="button" onclick="filterReview('ALL')" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-white" style="background-color:#0b2340;">Semua (100)</button>
+                            <button type="button" onclick="filterReview('WRONG')" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">Salah/Kosong</button>
+                            <button type="button" onclick="filterReview('CORRECT')" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">Benar</button>
+                        </div>
+                    </div>
+                    <div id="reviewContainer" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-xs text-slate-600 py-4 border-t border-slate-300 bg-white mt-auto no-print font-['Inter']">
+        &copy; Persona Research &amp; Consulting — PERSONA CLASS | WhatsApp:
+        <a href="https://wa.me/6287742515786" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold hover:underline">
+            0877 4251 5786
+        </a>
+    </footer>
+
+<script>
+// ============================================================================
+// KONSTANTA ENDPOINT & BANK SOAL (100 SOAL LOGIKA VERBAL)
+// ============================================================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
+const STORAGE_STATE_KEY = "PERSONA_CLASS_LOGIKA_VERBAL_100_STATE";
+const STORAGE_FALLBACK_KEY = "PERSONA_CLASS_LOGIKA_VERBAL_100_FALLBACK";
+const EXAM_DURATION_SEC = 90 * 60; // 90 menit
+
+const QUESTION_BANK = [{"id": "LV-001", "no": 1, "category": "Hubungan Antarkata", "difficulty": "Sulit", "prompt": "Manakah pasangan kata yang menunjukkan hubungan 'bagian fungsional : keseluruhan sistem'?", "options": ["Penjara : Tahanan", "Hujan : Payung", "Kunci : Gembok", "Peluru : Sasaran", "Katup : Mesin"], "answer": "E", "explanation": "Katup merupakan komponen fungsional di dalam keseluruhan sistem mesin. Pilihan lain adalah hubungan objek-pasangan atau ancaman-pelindung."}, {"id": "LV-002", "no": 2, "category": "Analisis Informasi Tertulis", "difficulty": "Menengah", "prompt": "Pengumuman: 'Pendaftaran dibuka pukul 08.00–12.00 WITA. Peserta wajib membawa fotokopi KTP (2 lembar) dan pasfoto 3×4 (3 lembar). Berkas yang tidak lengkap tidak akan diproses.' Jika Rina datang pukul 10.30 membawa fotokopi KTP 2 lembar dan pasfoto 3×4 2 lembar, maka...", "options": ["Pengumuman tidak mewajibkan pasfoto.", "Rina terlambat melewati batas waktu pendaftaran.", "Berkas Rina tidak dapat diproses karena jumlah pasfoto kurang.", "Rina tetap lolos karena datang tepat waktu.", "Rina diterima asalkan menyerahkan KTP asli."], "answer": "C", "explanation": "Syarat pasfoto adalah 3 lembar, sedangkan Rina hanya membawa 2 lembar. Sesuai pengumuman, berkas tidak lengkap tidak akan diproses."}, {"id": "LV-003", "no": 3, "category": "Logika Pernyataan", "difficulty": "Sulit", "prompt": "Negasi (ingkaran) dari pernyataan 'Semua peserta hadir dan membawa kartu ujian' adalah...", "options": ["Tidak ada peserta yang hadir di ruangan.", "Semua peserta tidak hadir dan tidak membawa kartu ujian.", "Ada peserta yang tidak hadir atau tidak membawa kartu ujian.", "Semua peserta hadir tanpa terkecuali.", "Sebagian peserta hadir tetapi membawa dua kartu."], "answer": "C", "explanation": "Ingkaran dari '∀x (P ∧ Q)' adalah '∃x (¬P ∨ ¬Q)', yaitu 'Ada peserta yang tidak hadir atau tidak membawa kartu ujian'."}, {"id": "LV-004", "no": 4, "category": "Makna Kata dalam Konteks", "difficulty": "Sulit", "prompt": "Pada kalimat 'Kebijakan subsidi itu justru bersifat REGRESIF karena lebih banyak dinikmati kelompok berpenghasilan tinggi', arti kata 'regresif' adalah...", "options": ["Mengurangi jumlah penerima manfaat", "Menghapus seluruh beban pajak warga", "Meningkatkan transparansi anggaran", "Mempercepat pemerataan pendapatan", "Menyimpang mundur dari tujuan keadilan"], "answer": "E", "explanation": "Dalam konteks ekonomi/kebijakan, regresif berarti dampaknya justru memberatkan kelompok kecil atau bergerak berlawanan dengan prinsip keadilan distribusi."}, {"id": "LV-005", "no": 5, "category": "Penalaran Pernyataan", "difficulty": "Sangat Sulit", "prompt": "Jika sistem cadangan aktif, maka server tetap berjalan atau data tidak hilang. Ternyata server berhenti dan data hilang. Simpulan yang sah adalah...", "options": ["Sistem cadangan aktif namun terlambat.", "Server berhenti karena pemadaman total.", "Sistem cadangan tidak aktif.", "Tidak dapat ditentukan status sistem cadangan.", "Data hilang sebelum server berhenti."], "answer": "C", "explanation": "Dengan hukum De Morgan, negasi dari 'server tetap berjalan ATAU data tidak hilang' adalah 'server berhenti DAN data hilang'. Karena akibat bernilai salah, maka premis (sistem cadangan aktif) pasti salah."}, {"id": "LV-006", "no": 6, "category": "Penarikan Kesimpulan", "difficulty": "Sulit", "prompt": "Tidak ada atlet yang kurang tidur mampu tampil optimal dalam pertandingan final.\nBudi mampu tampil optimal dalam pertandingan final.\nKesimpulan yang sah adalah...", "options": ["Atlet lain mengalami cedera ringan.", "Semua orang yang cukup tidur pasti menang.", "Tidur cukup tidak berpengaruh pada performa.", "Budi adalah atlet yang tidak kurang tidur.", "Budi bukan peserta pertandingan final."], "answer": "D", "explanation": "Karena tidak ada atlet kurang tidur yang tampil optimal, maka keberhasilan Budi tampil optimal menunjukkan bahwa ia tidak mengalami kurang tidur."}, {"id": "LV-007", "no": 7, "category": "Konsistensi Pernyataan", "difficulty": "Sangat Sulit", "prompt": "Seorang saksi berkata: 'Pada pukul 09.00 saya berada di luar kota, dan saya melihat langsung dokumen itu ditandatangani di ruang pimpinan pukul 09.05 tanpa menggunakan panggilan video.' Mengapa kesaksian ini tidak konsisten?", "options": ["Tidak mungkin berada di luar kota dan menyaksikan langsung secara fisik di ruangan dalam selang 5 menit.", "Pukul 09.00 dan 09.05 berada pada hari berbeda.", "Dokumen resmi tidak pernah ditandatangani pagi hari.", "Saksi tidak menyebutkan nama pimpinan.", "Panggilan video tidak bisa digunakan untuk bekerja."], "answer": "A", "explanation": "Keberadaan fisik di luar kota pada pukul 09.00 bertentangan dengan klaim menyaksikan langsung secara tatap muka di ruang pimpinan pada pukul 09.05."}, {"id": "LV-008", "no": 8, "category": "Analogi Verbal", "difficulty": "Menengah", "prompt": "KOMPAS : ARAH = BAROMETER : ...", "options": ["Kelembapan tanah", "Kecepatan angin", "Tekanan udara", "Suhu ruangan", "Curah hujan"], "answer": "C", "explanation": "Kompas adalah alat untuk menentukan arah mata angin, sedangkan barometer adalah alat untuk mengukur tekanan udara."}, {"id": "LV-009", "no": 9, "category": "Kalimat Rumpang", "difficulty": "Menengah", "prompt": "Tingginya curah hujan di daerah hulu ... memicu kenaikan debit sungai, ... pemerintah daerah mengimbau warga meningkatkan kewaspadaan.", "options": ["telah — sehingga", "belum — walaupun", "hanya — padahal", "jarang — tetapi", "tidak — melainkan"], "answer": "A", "explanation": "Bagian pertama menyatakan kejadian yang berlangsung ('telah memicu') dan bagian kedua menyatakan akibat logisnya ('sehingga mengimbau')."}, {"id": "LV-010", "no": 10, "category": "Analisis Pernyataan Kompleks", "difficulty": "Sangat Sulit", "prompt": "Dari lima peneliti (A, B, C, D, E) akan dipilih tepat tiga orang. Jika A dipilih, maka B harus dipilih. C dan D tidak boleh dipilih bersama. E hanya dipilih jika D dipilih. Jika A dan C sama-sama dipilih, siapa anggota ketiga yang pasti terpilih?", "options": ["Tidak ada pilihan yang sah", "B", "D", "C ganda", "E"], "answer": "B", "explanation": "Jika A dipilih, maka B wajib dipilih. Bersama C yang sudah dipilih, ketiga anggota tim langsung terpenuhi (A, B, C) dan tidak melanggar aturan mana pun."}, {"id": "LV-011", "no": 11, "category": "Penalaran Pernyataan", "difficulty": "Sulit", "prompt": "Setiap anggota tim riset yang menghadiri seminar wajib menyerahkan ringkasan materi. Sebagian anggota tim riset tidak menyerahkan ringkasan materi. Kesimpulannya adalah...", "options": ["Seluruh anggota tim riset tidak menghadiri seminar.", "Seminar dibatalkan oleh panitia.", "Tidak ada anggota tim riset yang datang ke seminar.", "Semua anggota yang menyerahkan ringkasan bukan tim riset.", "Sebagian anggota tim riset tidak menghadiri seminar."], "answer": "E", "explanation": "Karena seluruh peserta seminar wajib menyerahkan ringkasan, maka siapa pun yang tidak menyerahkan ringkasan pasti tidak menghadiri seminar. Jadi sebagian anggota tidak hadir."}, {"id": "LV-012", "no": 12, "category": "Sebab & Akibat", "difficulty": "Menengah", "prompt": "Pernyataan 1: Penjualan minuman dingin melonjak drastis minggu ini.\nPernyataan 2: Penggunaan pendingin ruangan di perkantoran meningkat tajam.\nHubungan paling logis adalah...", "options": ["Pernyataan 2 secara langsung menyebabkan Pernyataan 1.", "Pernyataan 1 membatalkan kebenaran Pernyataan 2.", "Keduanya merupakan akibat dari penyebab yang sama, yaitu cuaca sangat panas.", "Keduanya tidak mungkin terjadi pada waktu bersamaan.", "Pernyataan 1 secara langsung menyebabkan Pernyataan 2."], "answer": "C", "explanation": "Keduanya bukan saling menyebabkan secara langsung, melainkan sama-sama dipicu oleh faktor eksternal berupa suhu udara yang sangat panas."}, {"id": "LV-013", "no": 13, "category": "Logika Urutan & Hubungan Verbal", "difficulty": "Sulit", "prompt": "Enam berkas (1–6) disusun di rak dari kiri ke kanan. Berkas 3 di sebelah kiri Berkas 5. Berkas 1 tepat di sebelah kanan Berkas 5. Berkas 2 berada di ujung paling kiri. Urutan empat berkas tersebut dari kiri ke kanan yang pasti benar adalah...", "options": ["3, 2, 5, 1", "2, ..., 3, ..., 5, 1", "1, 5, 3, 2", "2, 1, 5, 3", "5, 1, 2, 3"], "answer": "B", "explanation": "Berkas 2 di ujung kiri, diikuti posisi Berkas 3 di sebelah kiri Berkas 5, dan Berkas 1 tepat di kanan Berkas 5."}, {"id": "LV-014", "no": 14, "category": "Padanan Hubungan Verbal", "difficulty": "Sulit", "prompt": "KRITIK : PERBAIKAN : KUALITAS = ...", "options": ["Kamar : Kasur : Bantal", "Hujan : Payung : Jaket", "Roda : Ban : Pelek", "Surat : Amplop : Prangko", "Latihan : Keterampilan : Prestasi"], "answer": "E", "explanation": "Kritik mendorong terjadinya perbaikan yang pada akhirnya meningkatkan kualitas. Latihan membangun keterampilan yang pada akhirnya meningkatkan prestasi."}, {"id": "LV-015", "no": 15, "category": "Sebab & Akibat", "difficulty": "Mudah", "prompt": "Pernyataan 1: Jalur utama kota tergenang banjir sejak pagi.\nPernyataan 2: Waktu tempuh perjalanan pekerja meningkat dua kali lipat.\nHubungan yang tepat adalah...", "options": ["Pernyataan 1 bertentangan dengan Pernyataan 2.", "Keduanya merupakan sebab yang tidak berkaitan.", "Pernyataan 2 adalah sebab dan Pernyataan 1 adalah akibat.", "Keduanya merupakan akibat dari sebab yang berbeda.", "Pernyataan 1 adalah sebab dan Pernyataan 2 adalah akibat."], "answer": "E", "explanation": "Banjir di jalur utama menghambat lalu lintas sehingga menyebabkan waktu tempuh pekerja meningkat."}, {"id": "LV-016", "no": 16, "category": "Silogisme Verbal", "difficulty": "Sulit", "prompt": "Sebagian mahasiswa baru adalah penerima beasiswa.\nSemua penerima beasiswa wajib mengikuti pembinaan karakter.\nSimpulan paling tepat adalah...", "options": ["Tidak ada mahasiswa baru yang ikut pembinaan karakter.", "Penerima beasiswa bukan mahasiswa baru.", "Semua mahasiswa baru wajib mengikuti pembinaan karakter.", "Sebagian mahasiswa baru wajib mengikuti pembinaan karakter.", "Semua peserta pembinaan karakter adalah mahasiswa baru."], "answer": "D", "explanation": "Himpunan mahasiswa baru beririsan dengan penerima beasiswa, dan seluruh penerima beasiswa wajib ikut pembinaan. Maka sebagian mahasiswa baru pasti wajib ikut pembinaan."}, {"id": "LV-017", "no": 17, "category": "Logika Pernyataan", "difficulty": "Menengah", "prompt": "Pernyataan: 'Jika lampu indikator menyala merah, maka sistem mendeteksi gangguan.' Pernyataan yang secara logis EKUIVALEN dengan kalimat tersebut adalah...", "options": ["Jika sistem mendeteksi gangguan, maka lampu indikator pasti menyala merah.", "Lampu indikator menyala merah hanya jika sistem dimatikan.", "Jika lampu indikator tidak menyala merah, maka sistem tidak mendeteksi gangguan.", "Lampu indikator selalu menyala merah setiap saat.", "Jika sistem tidak mendeteksi gangguan, maka lampu indikator tidak menyala merah."], "answer": "E", "explanation": "Implikasi 'Jika P maka Q' selalu ekuivalen dengan kontraposisinya: 'Jika tidak Q maka tidak P'."}, {"id": "LV-018", "no": 18, "category": "Klasifikasi Kata", "difficulty": "Sulit", "prompt": "Kata manakah yang tidak sekelompok berdasarkan jenis penalaran ilmiah?", "options": ["Induksi", "Analogi", "Deduksi", "Kontradiksi", "Abduksi"], "answer": "D", "explanation": "Deduksi, induksi, abduksi, dan analogi merupakan metode penalaran untuk membangun kesimpulan. Kontradiksi adalah pertentangan logis antara dua pernyataan."}, {"id": "LV-019", "no": 19, "category": "Analogi Verbal", "difficulty": "Sulit", "prompt": "DEMOGRAFI : PENDUDUK = EPIDEMIOLOGI : ...", "options": ["Pengobatan rumah sakit", "Penyebaran penyakit", "Produksi obat kimia", "Struktur jaringan tubuh", "Kualitas gizi balita"], "answer": "B", "explanation": "Demografi adalah ilmu yang mempelajari dinamika dan karakteristik penduduk. Epidemiologi adalah ilmu yang mempelajari pola dan penyebaran penyakit pada populasi."}, {"id": "LV-020", "no": 20, "category": "Silogisme Verbal", "difficulty": "Menengah", "prompt": "Semua mamalia bernapas dengan paru-paru.\nTidak ada ikan hiu yang bernapas dengan paru-paru.\nKesimpulan yang sah adalah...", "options": ["Beberapa mamalia tidak bernapas dengan paru-paru.", "Tidak ada ikan hiu yang merupakan mamalia.", "Ikan hiu adalah satu-satunya hewan laut.", "Sebagian ikan hiu adalah mamalia.", "Semua mamalia hidup di darat."], "answer": "B", "explanation": "Pola silogisme Camestres: Semua A adalah B; Tidak ada C yang B; maka Tidak ada C yang A. Jadi, tidak ada ikan hiu yang merupakan mamalia."}, {"id": "LV-021", "no": 21, "category": "Penalaran Pernyataan", "difficulty": "Menengah", "prompt": "Dina hanya membeli buku fiksi jika ia tidak membeli majalah. Hari ini Dina membeli majalah. Pernyataan yang tepat adalah...", "options": ["Dina hari ini membeli buku fiksi dan majalah.", "Tidak ada informasi tentang majalah.", "Dina hari ini tidak membeli buku fiksi.", "Dina tidak memiliki uang yang cukup.", "Dina pasti membeli komik."], "answer": "C", "explanation": "Aturannya: membeli buku fiksi → tidak membeli majalah. Karena hari ini Dina membeli majalah (negasi konsekuen), maka dengan modus tollens, Dina tidak membeli buku fiksi."}, {"id": "LV-022", "no": 22, "category": "Pengelompokan Makna", "difficulty": "Sulit", "prompt": "Kelompok kata yang seluruhnya berkaitan dengan proses 'pengurangan secara bertahap' adalah...", "options": ["Erosi, degradasi, penyusutan", "Ekspansi, inflasi, eskalasi", "Validasi, verifikasi, audit", "Emisi, radiasi, konduksi", "Sintesis, kohesi, integrasi"], "answer": "A", "explanation": "Erosi (pengikisan), degradasi (penurunan mutu), dan penyusutan (pengurangan volume/jumlah) semuanya bermakna berkurang secara bertahap."}, {"id": "LV-023", "no": 23, "category": "Penarikan Kesimpulan", "difficulty": "Sangat Sulit", "prompt": "Setiap produk yang lolos uji keamanan pasti memiliki kode registrasi.\nTidak ada produk tanpa label kedaluwarsa yang memiliki kode registrasi.\nSimpulan yang pasti sah adalah...", "options": ["Kode registrasi menggantikan label kedaluwarsa.", "Tidak ada produk tanpa label kedaluwarsa yang lolos uji keamanan.", "Produk tanpa uji keamanan tetap aman dikonsumsi.", "Sebagian produk lolos uji keamanan tidak punya kode registrasi.", "Semua produk berlabel kedaluwarsa pasti lolos uji keamanan."], "answer": "B", "explanation": "Rantai logika: Lolos uji keamanan → punya kode registrasi → punya label kedaluwarsa. Kontraposisinya: tanpa label kedaluwarsa → tidak lolos uji keamanan."}, {"id": "LV-024", "no": 24, "category": "Sebab & Akibat", "difficulty": "Sulit", "prompt": "Sebuah perusahaan mengalami penurunan tingkat pengunduran diri karyawan setelah menerapkan jam kerja fleksibel dan evaluasi adil. Simpulan kausal paling hati-hati adalah...", "options": ["Karyawan tidak lagi mempertimbangkan besaran gaji.", "Jam kerja fleksibel adalah satu-satunya penyebab karyawan bertahan.", "Kebijakan baru berkorelasi dengan membaiknya retensi karyawan.", "Evaluasi adil tidak berpengaruh terhadap kepuasan kerja.", "Seluruh perusahaan di sektor lain pasti mendapat hasil identik."], "answer": "C", "explanation": "Dalam analisis kausal, pernyataan paling tepat dan tidak berlebihan adalah bahwa kebijakan baru berkorelasi dengan membaiknya retensi karyawan."}, {"id": "LV-025", "no": 25, "category": "Penalaran Berdasarkan Teks", "difficulty": "Sangat Sulit", "prompt": "Teks: 'Tim A menang atas Tim B. Tim C kalah dari Tim B. Tim D hanya kalah dari Tim A.' Urutan tim dengan kemungkinan peringkat teratas dan terbawah berturut-turut yang paling konsisten adalah...", "options": ["C dan A berada di peringkat terbawah", "A di peringkat teratas dan C di peringkat terbawah", "D di peringkat teratas dan B di peringkat terbawah", "B di peringkat teratas dan A di peringkat terbawah", "C di peringkat teratas dan D di peringkat terbawah"], "answer": "B", "explanation": "Dari data: A > B > C, dan D hanya kalah dari A (sehingga A > D). Maka A pasti di posisi puncak, sedangkan C berada di bawah B dan tidak pernah menang sehingga paling konsisten di posisi terbawah."}, {"id": "LV-026", "no": 26, "category": "Konsistensi Pernyataan", "difficulty": "Sulit", "prompt": "Manakah pasangan pernyataan berikut yang KONSISTEN (dapat sama-sama bernilai benar)?", "options": ["Semua siswa membawa buku — Dini tidak membawa buku.", "Semua ruangan terkunci — Ruang utama terbuka lebar.", "Seluruh proyek selesai tepat waktu — Satu proyek terlambat sebulan.", "Tidak ada buku yang hilang — Dua buku referensi raib dari rak.", "Sebagian peserta lulus dengan pujian — Sebagian peserta tidak lulus."], "answer": "E", "explanation": "Dua pernyataan partikular ('sebagian X adalah Y' dan 'sebagian X bukan Y') dapat sama-sama benar pada populasi yang berbeda anggotanya."}, {"id": "LV-027", "no": 27, "category": "Gagasan Utama & Ide Pokok", "difficulty": "Menengah", "prompt": "Paragraf: 'Pembangunan taman kota bukan sekadar menambah keindahan visual. Ruang terbuka hijau tersebut juga membantu menyerap air hujan, menurunkan suhu lingkungan, serta menjadi sarana interaksi sosial bagi warga.' Ide pokok paragraf adalah...", "options": ["Suhu lingkungan kota tidak dipengaruhi pepohonan.", "Beragam fungsi taman kota melampaui aspek estetika semata.", "Taman kota membutuhkan biaya perawatan tinggi.", "Estetika kota merupakan tujuan tunggal pembangunan.", "Interaksi sosial warga hanya terjadi di taman kota."], "answer": "B", "explanation": "Kalimat pertama menjadi topik utama bahwa taman kota bukan sekadar estetika, lalu kalimat kedua menjabarkan fungsi ekologis dan sosialnya."}, {"id": "LV-028", "no": 28, "category": "Ungkapan & Peribahasa", "difficulty": "Sulit", "prompt": "Makna peribahasa 'Lain padang lain belalang, lain lubuk lain ikannya' adalah...", "options": ["Setiap daerah memiliki adat dan kebiasaan yang berbeda", "Keberhasilan besar selalu memerlukan pengorbanan", "Kesalahan kecil dapat memicu kerugian besar", "Persatuan akan muncul dari tujuan bersama", "Orang yang sabar akan memperoleh hasil baik"], "answer": "A", "explanation": "Peribahasa tersebut menjelaskan bahwa setiap tempat atau lingkungan masyarakat mempunyai aturan, budaya, dan kebiasaan tersendiri."}, {"id": "LV-029", "no": 29, "category": "Pemahaman Paragraf", "difficulty": "Sulit", "prompt": "Paragraf: 'Otomasi dalam industri jasa tidak serta-merta menghapus peran manusia. Justru, pekerjaan yang bersifat repetitif beralih ke mesin, sehingga sumber daya manusia dapat difokuskan pada pemecahan masalah kompleks, inovasi, dan pelayanan empatik.' Sikap penulis terhadap otomasi adalah...", "options": ["Netral tanpa menyebutkan manfaat apa pun.", "Realistis dan konstruktif dengan menekankan pergeseran peran manusia.", "Menolak sepenuhnya karena menganggap mesin berbahaya.", "Menyarankan agar industri berhenti menggunakan teknologi.", "Menganggap manusia tidak lagi diperlukan di masa depan."], "answer": "B", "explanation": "Penulis tidak menolak otomasi dan tidak pula melebih-lebihkan; ia memandang otomasi secara konstruktif sebagai pengalihan tugas repetitif agar manusia fokus pada tugas bernilai tinggi."}, {"id": "LV-030", "no": 30, "category": "Padanan Hubungan Verbal", "difficulty": "Sangat Sulit", "prompt": "AMBIGUITAS : KLARIFIKASI : KEPASTIAN = ...", "options": ["Bencana : Evakuasi : Kerusakan", "Konflik : Provokasi : Ketegangan", "Keterlambatan : Penundaan : Sanksi", "Defisit : Efisiensi : Stabilitas", "Polusi : Emisi : Gangguan"], "answer": "D", "explanation": "Polanya adalah kondisi negatif (ambiguitas) → tindakan korektif (klarifikasi) → kondisi ideal yang dicapai (kepastian). Defisit → efisiensi → stabilitas memiliki struktur kausal korektif yang sama."}, {"id": "LV-031", "no": 31, "category": "Pasti Benar", "difficulty": "Mudah", "prompt": "Dalam sebuah kelompok berisi 5 orang, tinggi badan Andi lebih dari Budi, dan tinggi badan Budi lebih dari Cita. Pernyataan yang PASTI benar adalah...", "options": ["Budi adalah orang paling tinggi.", "Dina lebih tinggi daripada Andi.", "Andi lebih tinggi daripada Cita.", "Andi dan Budi sama tinggi.", "Cita lebih tinggi daripada Andi."], "answer": "C", "explanation": "Berdasarkan sifat transitif urutan: Andi > Budi > Cita, sehingga pasti Andi > Cita."}, {"id": "LV-032", "no": 32, "category": "Kondisi & Konsekuensi", "difficulty": "Mudah", "prompt": "Aturan: 'Jika baterai ponsel di bawah 15%, mode hemat daya aktif otomatis.' Saat ini baterai menunjukkan 12%. Konsekuensinya adalah...", "options": ["Mode hemat daya aktif secara otomatis.", "Baterai langsung terisi penuh.", "Kecerahan layar naik maksimum.", "Ponsel langsung mati total.", "Mode hemat daya tidak dapat digunakan."], "answer": "A", "explanation": "Kondisi 12% memenuhi syarat (<15%), sehingga konsekuensinya adalah mode hemat daya aktif otomatis."}, {"id": "LV-033", "no": 33, "category": "Makna Konotatif & Denotatif", "difficulty": "Menengah", "prompt": "Kalimat yang menggunakan kata bercetak miring secara DENOTATIF adalah...", "options": ["Pendaki itu berhasil mencapai *puncak* gunung sebelum fajar.", "Ia berada di *puncak* karier pada usia tiga puluh tahun.", "Perselisihan itu telah mencapai *puncak* ketegangan.", "Kesabarannya mencapai *puncak* ketika difitnah.", "Acara *puncak* festival berlangsung sangat meriah."], "answer": "A", "explanation": "'Puncak gunung' merujuk pada makna sebenarnya (bagian tertinggi dari gunung). Empat pilihan lain menggunakan kata 'puncak' secara kiasan/konotatif."}, {"id": "LV-034", "no": 34, "category": "Makna Kata dalam Konteks", "difficulty": "Mudah", "prompt": "Dalam kalimat 'Keputusan panitia bersifat FINAL dan tidak dapat diganggu gugat', kata 'final' berarti...", "options": ["Disusun untuk tahap sementara", "Disesuaikan dengan saran peserta", "Memerlukan persetujuan tambahan", "Berakhir tanpa peninjauan ulang", "Diumumkan pada awal acara"], "answer": "D", "explanation": "Berdasarkan konteks 'tidak dapat diganggu gugat', kata 'final' berarti keputusan terakhir yang sudah tetap dan mengikat."}, {"id": "LV-035", "no": 35, "category": "Makna Kata dalam Konteks", "difficulty": "Menengah", "prompt": "Dalam kalimat 'Tim audit melakukan pemeriksaan secara KOMPREHENSIF sebelum menerbitkan rekomendasi', kata 'komprehensif' bermakna...", "options": ["Menyeluruh dan mencakup segala aspek", "Dilakukan secara rahasia tanpa catatan", "Cepat dan berfokus pada satu bagian", "Sederhana tanpa instrumen baku", "Berulang kali pada sampel yang sama"], "answer": "A", "explanation": "Komprehensif berarti luas dan lengkap serta mencakup banyak aspek secara menyeluruh."}, {"id": "LV-036", "no": 36, "category": "Logika Urutan & Hubungan Verbal", "difficulty": "Sangat Sulit", "prompt": "Dalam satu meja bundar duduk empat orang: Ani, Budi, Cika, dan Dedi. Ani duduk berhadapan dengan Cika. Budi duduk di sebelah kanan Ani. Siapakah yang duduk di sebelah kiri Cika?", "options": ["Budi", "Cika", "Tidak dapat ditentukan", "Ani", "Dedi"], "answer": "A", "explanation": "Pada meja bundar 4 kursi: jika Ani (Selatan) berhadapan dengan Cika (Utara), kanan Ani adalah Timur (Budi), maka dari sudut pandang Cika (menghadap Selatan), sebelah kiri Cika juga berada di Timur, yaitu Budi."}, {"id": "LV-037", "no": 37, "category": "Antonim", "difficulty": "Menengah", "prompt": "Antonim yang paling sesuai untuk kata DISPARITAS adalah...", "options": ["Keterpisahan geografis", "Kesetaraan atau kesamaan", "Keragaman budaya lokal", "Perbedaan yang mencolok", "Ketimpangan struktural"], "answer": "B", "explanation": "'Disparitas' berarti perbedaan atau ketimpangan (misalnya disparitas pendapatan). Lawan katanya adalah kesetaraan atau kesamaan."}, {"id": "LV-038", "no": 38, "category": "Silogisme Verbal", "difficulty": "Mudah", "prompt": "Semua analis data menguasai statistika.\nSebagian pegawai di divisi perencanaan adalah analis data.\nKesimpulan yang tepat adalah...", "options": ["Tidak ada pegawai di divisi perencanaan yang menguasai statistika.", "Sebagian pegawai di divisi perencanaan menguasai statistika.", "Semua orang yang menguasai statistika bekerja di divisi perencanaan.", "Semua pegawai di divisi perencanaan menguasai statistika.", "Tidak dapat ditarik kesimpulan apa pun."], "answer": "B", "explanation": "Jika sebagian pegawai divisi perencanaan adalah analis data, dan seluruh analis data menguasai statistika, maka sebagian pegawai divisi perencanaan pasti menguasai statistika."}, {"id": "LV-039", "no": 39, "category": "Ungkapan & Peribahasa", "difficulty": "Menengah", "prompt": "Peribahasa 'Air beriak tanda tak dalam' paling tepat digunakan untuk menggambarkan seseorang yang...", "options": ["Rajin menabung demi masa depan", "Banyak bicara padahal pengetahuannya dangkal", "Tenang namun menyimpan keahlian besar", "Bekerja keras tanpa mengharapkan pujian", "Mudah terpengaruh pendapat orang lain"], "answer": "B", "explanation": "Peribahasa ini menyindir orang yang banyak cakap atau suka pamer, padahal ilmu atau kemampuannya sebenarnya sedikit."}, {"id": "LV-040", "no": 40, "category": "Kesimpulan Bacaan", "difficulty": "Sulit", "prompt": "Bacaan: 'Peningkatan literasi keuangan di kalangan remaja dapat mencegah ketergantungan pada pinjaman berbunga tinggi. Edukasi ini idealnya diberikan sejak sekolah menengah melalui praktik penyusunan anggaran sederhana.' Simpulan yang tepat adalah...", "options": ["Praktik anggaran sederhana menggantikan seluruh mata pelajaran.", "Edukasi literasi keuangan sejak dini berperan preventif terhadap risiko utang konsumtif.", "Pinjaman berbunga tinggi hanya terjadi pada pekerja senior.", "Remaja tidak diperbolehkan memiliki tabungan di bank.", "Sekolah menengah tidak relevan mengajarkan pengelolaan uang."], "answer": "B", "explanation": "Bacaan menekankan peran preventif edukasi literasi keuangan sejak sekolah menengah dalam mencegah pinjaman berbunga tinggi."}, {"id": "LV-041", "no": 41, "category": "Pengelompokan Makna", "difficulty": "Menengah", "prompt": "Keempat kata berikut memiliki kesamaan medan makna terkait 'penundaan', KECUALI...", "options": ["Penangguhan", "Moratorium", "Suspensi", "Akselerasi", "Reses"], "answer": "D", "explanation": "Moratorium, reses, suspensi, dan penangguhan semuanya mengandung makna penghentian sementara atau penundaan. Akselerasi justru berarti percepatan."}, {"id": "LV-042", "no": 42, "category": "Pemahaman Paragraf", "difficulty": "Mudah", "prompt": "Paragraf: 'Perkembangan perpustakaan digital mempermudah akses masyarakat terhadap ribuan referensi ilmiah tanpa terbatas jarak dan waktu. Meski demikian, kemampuan literasi informasi tetap dibutuhkan agar pembaca mampu membedakan sumber yang kredibel dari informasi yang keliru.' Inti paragraf tersebut adalah...", "options": ["Perpustakaan digital membuat masyarakat tidak perlu membaca buku cetak.", "Perpustakaan digital memudahkan akses, namun literasi informasi tetap diperlukan.", "Jarak dan waktu menjadi penghambat utama perpustakaan digital.", "Semua referensi digital pasti salah dan menyesatkan.", "Literasi informasi hanya penting bagi pustakawan."], "answer": "B", "explanation": "Dua kalimat dalam paragraf menyampaikan dua poin saling melengkapi: kemudahan akses digital dan pentingnya literasi informasi."}, {"id": "LV-043", "no": 43, "category": "Pasti Salah", "difficulty": "Menengah", "prompt": "Aturan kantor: 'Tidak seorang pun karyawan magang boleh mengakses ruang server tanpa pendampingan teknisi.' Pernyataan yang PASTI salah bila aturan dipatuhi adalah...", "options": ["Karyawan magang tidak pernah masuk ke ruang server.", "Karyawan magang masuk ke ruang server bersama seorang teknisi.", "Seorang karyawan magang masuk sendirian ke ruang server untuk mengambil berkas.", "Ruang server dikunci selama akhir pekan.", "Teknisi bekerja di ruang server tanpa karyawan magang."], "answer": "C", "explanation": "Aturan melarang akses tanpa pendampingan. Maka seorang magang masuk sendirian pasti bertentangan dengan aturan tersebut."}, {"id": "LV-044", "no": 44, "category": "Penalaran Berdasarkan Teks", "difficulty": "Menengah", "prompt": "Teks: 'Lima kota (A, B, C, D, E) terhubung layanan kereta cepat. Rute langsung tersedia dari A ke B, B ke C, dan C ke D. Sementara E hanya terhubung langsung ke B.' Untuk bepergian dari E ke D dengan rute terpendek, kota yang harus dilewati adalah...", "options": ["C saja", "Tidak ada rute yang terhubung", "A dan C", "B dan C", "A dan B"], "answer": "D", "explanation": "Rute dari E hanya menuju B. Dari B menuju C, lalu dari C ke D. Maka kota perantara yang dilewati adalah B dan C."}, {"id": "LV-045", "no": 45, "category": "Antonim", "difficulty": "Sulit", "prompt": "Lawan kata dari sikap DOGMATIS dalam berdiskusi adalah...", "options": ["Berpegang pada tradisi lama", "Kritis dan terbuka terhadap bukti", "Konsisten mengikuti aturan baku", "Berhati-hati mengambil keputusan", "Tegas mempertahankan prinsip awal"], "answer": "B", "explanation": "Sikap 'dogmatis' menolak mempertanyakan keyakinan sendiri. Lawannya adalah sikap kritis dan terbuka terhadap bukti serta argumen baru."}, {"id": "LV-046", "no": 46, "category": "Klasifikasi Kata", "difficulty": "Menengah", "prompt": "Pilihlah satu kata yang berbeda kategori dari empat kata lainnya!", "options": ["Reliabilitas", "Validitas", "Objektivitas", "Plagiarisme", "Norma"], "answer": "D", "explanation": "Validitas, reliabilitas, objektivitas, dan norma adalah konsep standar dalam psikometri dan evaluasi. Plagiarisme adalah pelanggaran etika akademik."}, {"id": "LV-047", "no": 47, "category": "Penarikan Kesimpulan", "difficulty": "Menengah", "prompt": "Jika anggaran disetujui, maka pelatihan dilaksanakan bulan depan.\nJika pelatihan dilaksanakan bulan depan, maka sertifikat terbit akhir tahun.\nAnggaran disetujui. Kesimpulannya adalah...", "options": ["Sertifikat terbit akhir tahun.", "Anggaran digunakan untuk keperluan lain.", "Tidak ada hubungan antara anggaran dan sertifikat.", "Sertifikat tidak jadi diterbitkan.", "Pelatihan ditunda ke tahun berikutnya."], "answer": "A", "explanation": "Dengan silogisme hipotetik berantai: Anggaran disetujui → pelatihan bulan depan → sertifikat terbit akhir tahun."}, {"id": "LV-048", "no": 48, "category": "Klasifikasi Kata", "difficulty": "Mudah", "prompt": "Tentukan kata yang tidak sekelompok dengan empat kata lainnya!", "options": ["Katalog", "Monolog", "Dialog", "Epilog", "Prolog"], "answer": "A", "explanation": "Prolog, epilog, monolog, dan dialog berkaitan langsung dengan struktur naskah drama/teks sastra. Katalog adalah daftar sistematis barang atau koleksi."}, {"id": "LV-049", "no": 49, "category": "Makna Kata dalam Konteks", "difficulty": "Menengah", "prompt": "Dalam kalimat 'Argumen narasumber itu terdengar koheren dari awal hingga penutup diskusi', makna kata 'koheren' adalah...", "options": ["Menggunakan bahasa yang emosional", "Berpindah topik secara mendadak", "Mengulang pernyataan yang sama terus-menerus", "Disampaikan dengan suara sangat keras", "Saling berhubungan secara logis"], "answer": "E", "explanation": "Koheren berarti padu, runtut, dan saling berhubungan secara logis sehingga mudah diikuti alur pikirannya."}, {"id": "LV-050", "no": 50, "category": "Gagasan Utama & Ide Pokok", "difficulty": "Sulit", "prompt": "Paragraf: 'Di era arus informasi cepat, organisasi yang kaku sering terlambat merespons perubahan pasar. Sebaliknya, organisasi yang mendorong pembelajaran berkelanjutan mampu menyesuaikan strategi secara adaptif. Adaptabilitas ini menjadi keunggulan kompetitif utama dalam jangka panjang.' Ide pokoknya adalah...", "options": ["Strategi lama selalu lebih aman daripada strategi baru.", "Organisasi besar tidak perlu berubah mengikuti pasar.", "Arus informasi cepat menyebabkan semua organisasi gagal.", "Adaptabilitas melalui pembelajaran berkelanjutan menjadi keunggulan kompetitif organisasi.", "Keunggulan kompetitif hanya ditentukan oleh modal finansial."], "answer": "D", "explanation": "Kalimat penutup merangkum pesan utama paragraf mengenai adaptabilitas yang dibangun melalui pembelajaran berkelanjutan."}, {"id": "LV-051", "no": 51, "category": "Tidak Dapat Disimpulkan", "difficulty": "Menengah", "prompt": "Teks: 'Sebagian besar warga kompleks perumahan A mengikuti program pemilahan sampah organik.' Pernyataan yang TIDAK dapat disimpulkan adalah...", "options": ["Program pemilahan sampah sudah berjalan di kompleks perumahan A.", "Ada warga kompleks perumahan A yang memilah sampah organik.", "Seluruh warga kompleks perumahan A bebas dari masalah sampah.", "Mayoritas warga kompleks A berpartisipasi dalam program tersebut.", "Tidak semua warga di luar kompleks A disebutkan dalam teks."], "answer": "C", "explanation": "Teks hanya menyebut partisipasi 'sebagian besar warga', bukan hasil akhir bahwa seluruh warga bebas masalah sampah."}, {"id": "LV-052", "no": 52, "category": "Pemahaman Kalimat", "difficulty": "Menengah", "prompt": "Perhatikan kalimat: 'Hanya peserta yang telah melengkapi administrasi dan lulus verifikasi berkas yang diperkenankan mengikuti ujian tahap dua.' Ini berarti...", "options": ["Administrasi dapat disusulkan setelah ujian tahap dua.", "Verifikasi berkas hanya berlaku bagi peserta baru.", "Peserta yang lulus verifikasi namun belum melengkapi administrasi tidak boleh ikut ujian tahap dua.", "Semua peserta otomatis lulus verifikasi berkas.", "Peserta yang tidak ikut tahap dua pasti mengundurkan diri."], "answer": "C", "explanation": "Kata 'hanya' dan konjungsi 'dan' menegaskan dua syarat kumulatif. Jika salah satu syarat tidak terpenuhi, peserta tidak diperkenankan mengikuti ujian tahap dua."}, {"id": "LV-053", "no": 53, "category": "Kondisi & Konsekuensi", "difficulty": "Sulit", "prompt": "Sebuah sistem keamanan hanya membuka pintu jika kartu akses valid ATAU sidik jari terverifikasi, serta kode PIN benar. Jika kartu valid, sidik jari gagal, dan PIN salah, maka...", "options": ["Pintu tetap terkunci.", "Pintu terbuka setengah.", "Pintu terbuka karena kartu valid.", "PIN hanya dibutuhkan jika kartu rusak.", "Sidik jari menggantikan kode PIN."], "answer": "A", "explanation": "Struktur logika: (Kartu ∨ Sidik Jari) ∧ PIN. Walaupun (Benar ∨ Salah) = Benar, karena PIN = Salah, maka Benar ∧ Salah = Salah (pintu tetap terkunci)."}, {"id": "LV-054", "no": 54, "category": "Penarikan Kesimpulan", "difficulty": "Mudah", "prompt": "Semua ruangan ber-AC di gedung ini bersuhu sejuk.\nRuang rapat lantai 2 adalah ruangan ber-AC di gedung ini.\nKesimpulannya adalah...", "options": ["Semua ruangan sejuk berada di lantai 2.", "Ruang lain tidak memiliki AC.", "Ruang rapat lantai 2 tidak memiliki jendela.", "Ruang rapat lantai 2 selalu kosong.", "Ruang rapat lantai 2 bersuhu sejuk."], "answer": "E", "explanation": "Penerapan langsung modus ponens/kategoris: karena ruang rapat lantai 2 termasuk ruangan ber-AC di gedung ini, maka ia pasti bersuhu sejuk."}, {"id": "LV-055", "no": 55, "category": "Sinonim", "difficulty": "Menengah", "prompt": "Makna yang paling dekat dengan kata ANOMALI dalam konteks penelitian ilmiah adalah...", "options": ["Penyimpangan dari keadaan normal", "Stabilitas variabel terkontrol", "Kesesuaian pola data", "Pengulangan eksperimen serupa", "Peningkatan akurasi instrumen"], "answer": "A", "explanation": "'Anomali' berarti ketidaknormalan atau penyimpangan dari kaidah dan pola yang lazim. Dalam penelitian, data anomali menyimpang secara mencolok dari tren umum."}, {"id": "LV-056", "no": 56, "category": "Sinonim", "difficulty": "Mudah", "prompt": "Sinonim yang paling tepat untuk kata EKLEKTIK adalah...", "options": ["Memilih yang terbaik dari berbagai sumber", "Memusatkan perhatian pada satu bidang", "Menolak perubahan secara menyeluruh", "Menyesuaikan diri tanpa pertimbangan", "Menyusun ulang berdasarkan urutan waktu"], "answer": "A", "explanation": "Kata 'eklektik' berarti bersifat memilih yang terbaik dari berbagai sumber, gaya, atau pemikiran. Pilihan lain menggambarkan sikap eksklusif, kronologis, atau konformis tanpa seleksi."}, {"id": "LV-057", "no": 57, "category": "Makna Konotatif & Denotatif", "difficulty": "Mudah", "prompt": "Manakah kalimat berikut yang menggunakan kata 'tangan' dalam makna KONOTATIF?", "options": ["Dokter menyarankan mencuci tangan sebelum makan.", "Tangan kirinya terkilir saat bermain bola basket.", "Ia menjadi tangan kanan direktur dalam proyek tersebut.", "Jam tangan itu merupakan hadiah dari kakaknya.", "Garis tangan seseorang berbeda-beda sejak lahir."], "answer": "C", "explanation": "'Tangan kanan' dalam konteks pekerjaan bermakna konotatif (kiasan), yaitu orang kepercayaan utama. Pilihan lain bermakna denotatif atau merujuk pada benda fisik."}, {"id": "LV-058", "no": 58, "category": "Penyempurnaan Kalimat", "difficulty": "Mudah", "prompt": "Manakah kalimat yang penulisan dan penggunaan kata bakunya paling tepat?", "options": ["Analisis data di lakukan secara objektip dan sistematis.", "Analisa data dilakukan secara obyektif dan sistimatis.", "Analisa data dilakukan secara objektif dan sistematik.", "Analisis data dilakukan secara objektif dan sistematis.", "Analisis data dilakukan secara obyektif dan sistematis."], "answer": "D", "explanation": "Bentuk baku menurut KBBI adalah 'analisis' (bukan analisa), 'objektif' (bukan obyektif), dan 'sistematis' (bukan sistimatis)."}, {"id": "LV-059", "no": 59, "category": "Pemahaman Paragraf", "difficulty": "Menengah", "prompt": "Paragraf: 'Transportasi publik yang terintegrasi berpotensi mengurangi kemacetan perkotaan serta menekan emisi karbon. Namun, keberhasilannya sangat bergantung pada ketepatan waktu, keamanan penumpang, dan keterjangkauan tarif.' Syarat keberhasilan yang ditekankan penulis adalah...", "options": ["Pembatasan jam operasional menjadi siang hari saja.", "Kenaikan harga bahan bakar kendaraan pribadi.", "Ketepatan waktu, keamanan, dan tarif yang terjangkau.", "Penambahan jalan tol di pusat kota.", "Pengurangan jumlah halte di kawasan pinggiran."], "answer": "C", "explanation": "Kalimat kedua secara langsung merinci tiga faktor penentu keberhasilan transportasi publik: ketepatan waktu, keamanan penumpang, dan keterjangkauan tarif."}, {"id": "LV-060", "no": 60, "category": "Makna Konotatif & Denotatif", "difficulty": "Sulit", "prompt": "Manakah pasangan kalimat yang tepat membedakan makna denotatif dan konotatif kata 'hijau'?", "options": ["Ia baru hijau — Daun itu tampak layu.", "Sawah menghijau — Langit tampak cerah.", "Lampu hijau menyala — Rumput di lapangan tampak hijau.", "Daun itu berwarna hijau — Ia masih hijau dalam dunia investasi.", "Baju hijau itu basah — Rumahnya dicat hijau muda."], "answer": "D", "explanation": "'Daun berwarna hijau' bermakna denotatif (warna), sedangkan 'masih hijau dalam investasi' bermakna konotatif (belum berpengalaman)."}, {"id": "LV-061", "no": 61, "category": "Silogisme Verbal", "difficulty": "Sangat Sulit", "prompt": "Semua karyawan yang dipromosikan telah memenuhi target tahunan.\nBeberapa karyawan yang memenuhi target tahunan tidak mendapat bonus.\nKesimpulan yang pasti benar adalah...", "options": ["Setiap karyawan yang tidak mendapat bonus pasti tidak dipromosikan.", "Semua karyawan yang mendapat bonus pasti dipromosikan.", "Tidak ada karyawan yang memenuhi target tahunan.", "Semua karyawan yang dipromosikan pasti tidak mendapat bonus.", "Tidak dapat dipastikan bahwa semua karyawan yang dipromosikan mendapat bonus."], "answer": "E", "explanation": "Irisan 'tidak mendapat bonus' hanya berada pada himpunan 'memenuhi target tahunan', tanpa kepastian apakah irisan itu mengenai himpunan 'dipromosikan'. Jadi kita tidak bisa memastikan semua yang dipromosikan mendapat bonus."}, {"id": "LV-062", "no": 62, "category": "Sebab & Akibat", "difficulty": "Sangat Sulit", "prompt": "Di sebuah wilayah, angka kecelakaan lalu lintas turun setelah penerangan jalan ditambah dan rambu diperjelas, namun pada bulan yang sama juga berlaku pembatasan kecepatan. Apa kelemahan klaim bahwa 'penerangan jalan semata menurunkan kecelakaan'?", "options": ["Jumlah kendaraan bermotor selalu tetap di semua wilayah.", "Penerangan jalan tidak mungkin terlihat pada malam hari.", "Terdapat variabel perancu berupa pembatasan kecepatan yang bekerja bersamaan.", "Waktu pengamatan terlalu panjang untuk dianalisis.", "Angka kecelakaan selalu naik saat rambu diperjelas."], "answer": "C", "explanation": "Ketika beberapa intervensi diterapkan bersamaan, perubahan hasil tidak dapat diklaim hanya berasal dari satu faktor karena adanya variabel perancu (confounding variable)."}, {"id": "LV-063", "no": 63, "category": "Kalimat Rumpang", "difficulty": "Mudah", "prompt": "Untuk menjaga mutu layanan, seluruh staf harus bekerja secara profesional ... mematuhi prosedur standar yang berlaku.", "options": ["padahal", "meskipun", "seolah-olah", "serta", "melainkan"], "answer": "D", "explanation": "Kalimat membutuhkan konjungsi penambahan yang setara antara bekerja profesional dan mematuhi prosedur. 'Serta' adalah konjungsi koordinatif yang tepat."}, {"id": "LV-064", "no": 64, "category": "Kondisi & Konsekuensi", "difficulty": "Menengah", "prompt": "Syarat memperoleh insentif kinerja: kehadiran minimal 95% DAN tidak memiliki catatan pelanggaran disiplin. Jika Sinta hadir 98% tetapi memiliki satu pelanggaran disiplin ringan, konsekuensinya adalah...", "options": ["Sinta tetap menerima insentif penuh.", "Syarat kehadiran diubah menjadi 90%.", "Insentif diberikan dua kali lipat.", "Kehadiran 98% menghapus pelanggaran disiplin.", "Sinta tidak memenuhi syarat insentif kinerja."], "answer": "E", "explanation": "Konjungsi DAN mengharuskan kedua syarat terpenuhi. Karena Sinta melanggar syarat kedua, ia tidak memenuhi syarat insentif."}, {"id": "LV-065", "no": 65, "category": "Sinonim", "difficulty": "Sulit", "prompt": "Kata PERNISIUS dalam konteks kesehatan masyarakat memiliki padanan makna paling tepat dengan...", "options": ["Menular cepat melalui kontak langsung", "Mudah dicegah melalui vaksinasi", "Berangsur membaik tanpa intervensi", "Berbahaya dan merusak secara perlahan", "Tidak menimbulkan gejala klinis"], "answer": "D", "explanation": "'Pernisius' berasal dari bahasa Latin yang berarti merusak, berbahaya, atau bersifat fatal secara perlahan (misalnya anemia pernisius). Pilihan lain merujuk pada cara penularan atau pencegahan."}, {"id": "LV-066", "no": 66, "category": "Gagasan Utama & Ide Pokok", "difficulty": "Mudah", "prompt": "Paragraf: 'Pola tidur yang cukup berperan besar dalam menjaga konsentrasi belajar. Kurang tidur dapat menurunkan daya ingat jangka pendek dan memperlambat pengambilan keputusan. Oleh sebab itu, menjaga keteraturan jam tidur sangat penting bagi produktivitas.' Gagasan utama paragraf tersebut adalah...", "options": ["Pentingnya pola tidur yang cukup bagi konsentrasi dan produktivitas.", "Perbedaan jam tidur anak dan orang dewasa.", "Cara mudah mengatasi insomnia tanpa obat.", "Jadwal belajar malam hari lebih efektif daripada pagi.", "Dampak minuman berkafein terhadap kesehatan jantung."], "answer": "A", "explanation": "Seluruh kalimat dalam paragraf berpusat pada manfaat pola tidur cukup serta risiko kurang tidur terhadap konsentrasi dan produktivitas."}, {"id": "LV-067", "no": 67, "category": "Penyempurnaan Kalimat", "difficulty": "Sulit", "prompt": "Manakah kalimat efektif yang memenuhi kaidah kesejajaran bentuk (paralelisme)?", "options": ["Tahap proyek meliputi perencanaan, pelaksanaan, dan evaluasi hasil.", "Tahap proyek meliputi perencanaan, untuk melaksanakan, dan evaluasi.", "Tahap proyek meliputi merencanakan, pelaksanaan, dan dievaluasi.", "Tahap proyek meliputi perencanaan, melaksanakan, dan hasil dievaluasi.", "Tahap proyek meliputi direncanakan, pelaksana, dan evaluasi."], "answer": "A", "explanation": "Ketiga unsur pada pilihan A sama-sama menggunakan bentuk nomina berimbuhan pe-/-an dan bentuk kata benda yang sejajar (perencanaan, pelaksanaan, evaluasi hasil)."}, {"id": "LV-068", "no": 68, "category": "Silogisme Verbal", "difficulty": "Sulit", "prompt": "Tidak ada laporan yang rahasia boleh diunggah ke portal publik.\nDokumen X adalah laporan yang rahasia.\nKesimpulan yang benar adalah...", "options": ["Portal publik hanya memuat dokumen rahasia.", "Dokumen X bukan milik instansi.", "Dokumen X harus disebarluaskan kepada umum.", "Sebagian laporan rahasia boleh diunggah.", "Dokumen X tidak boleh diunggah ke portal publik."], "answer": "E", "explanation": "Premis universal negatif menyatakan semua laporan rahasia dilarang diunggah ke portal publik. Karena Dokumen X termasuk laporan rahasia, maka ia tidak boleh diunggah."}, {"id": "LV-069", "no": 69, "category": "Ungkapan & Peribahasa", "difficulty": "Mudah", "prompt": "Makna ungkapan 'besar kepala' dalam kalimat 'Jangan menjadi besar kepala setelah menang sekali' adalah...", "options": ["Cemas menghadapi tantangan", "Keras dalam berpendapat", "Mudah lupa pada janji", "Sangat gemar membaca", "Sombong atau tinggi hati"], "answer": "E", "explanation": "Ungkapan 'besar kepala' berarti sombong atau merasa diri paling hebat."}, {"id": "LV-070", "no": 70, "category": "Padanan Hubungan Verbal", "difficulty": "Menengah", "prompt": "HIPOTESIS : EKSPERIMEN : KESIMPULAN = ...", "options": ["Benih : Hujan : Musim", "Rencana : Pelaksanaan : Evaluasi", "Peta : Kota : Jalan", "Kamus : Kata : Huruf", "Kamera : Lensa : Tripod"], "answer": "B", "explanation": "Polanya adalah tahap awal (hipotesis) → proses pengujian (eksperimen) → hasil akhir (kesimpulan). Rencana → pelaksanaan → evaluasi mengikuti alur kerja yang persis sama."}, {"id": "LV-071", "no": 71, "category": "Kesimpulan Bacaan", "difficulty": "Menengah", "prompt": "Bacaan: 'Survei terhadap 500 pekerja menunjukkan bahwa 78% responden merasa lebih produktif saat bekerja dengan target yang terukur dan umpan balik rutin. Sementara itu, pekerja yang tidak menerima umpan balik cenderung ragu dalam menentukan prioritas.' Kesimpulan bacaan adalah...", "options": ["Survei membuktikan jam kerja panjang paling efektif.", "Target terukur dan umpan balik rutin mendukung produktivitas serta kejelasan prioritas kerja.", "Seluruh 500 pekerja selalu menolak umpan balik dari atasan.", "Pekerja tidak membutuhkan target dalam menyelesaikan tugas.", "Tidak ada hubungan antara umpan balik dan prioritas kerja."], "answer": "B", "explanation": "Kesimpulan ini merangkum temuan positif (target terukur + umpan balik → produktif) dan kondisi pembandingnya (tanpa umpan balik → ragu prioritas)."}, {"id": "LV-072", "no": 72, "category": "Konsistensi Pernyataan", "difficulty": "Menengah", "prompt": "Pernyataan A: 'Semua staf divisi keuangan hadir dalam rapat anggaran.'\nPernyataan B: 'Bendahara divisi keuangan tidak hadir dalam rapat anggaran.'\nPenilaian yang tepat terhadap kedua pernyataan adalah...", "options": ["Keduanya hanya membahas divisi pemasaran.", "Tidak konsisten karena keduanya saling bertentangan.", "Tidak ada hubungan logis antara A dan B.", "Konsisten dan saling menguatkan.", "Pernyataan B merupakan bukti kebenaran A."], "answer": "B", "explanation": "Bendahara merupakan bagian dari staf divisi keuangan. Jika ia tidak hadir, maka pernyataan bahwa 'semua' staf hadir menjadi tidak konsisten."}, {"id": "LV-073", "no": 73, "category": "Pemahaman Kalimat", "difficulty": "Sulit", "prompt": "Cermati kalimat: 'Tidak benar bahwa seluruh rekomendasi auditor telah ditindaklanjuti oleh manajemen tanpa kendala.' Makna yang setara dengan kalimat tersebut adalah...", "options": ["Setidaknya ada satu rekomendasi auditor yang belum ditindaklanjuti tanpa kendala.", "Semua rekomendasi auditor telah ditolak sepenuhnya.", "Manajemen tidak memiliki kendala dalam bekerja.", "Auditor gagal menyusun rekomendasi yang realistis.", "Tidak ada satu pun rekomendasi auditor yang dikerjakan manajemen."], "answer": "A", "explanation": "Negasi dari 'seluruh X telah Y' adalah 'tidak seluruh X telah Y', yang secara logis ekuivalen dengan 'setidaknya ada satu X yang tidak Y'."}, {"id": "LV-074", "no": 74, "category": "Antonim", "difficulty": "Mudah", "prompt": "Lawan kata (antonim) yang paling tepat untuk kata PROLIFERASI adalah...", "options": ["Penyebaran luas", "Pemeliharaan berkala", "Penggabungan fungsi", "Peningkatan kualitas", "Penyusutan atau pengurangan"], "answer": "E", "explanation": "'Proliferasi' berarti pembiakan, pertumbuhan, atau penyebaran yang cepat dan meluas. Lawan kata yang paling tepat adalah penyusutan atau pengurangan."}, {"id": "LV-075", "no": 75, "category": "Pasti Salah", "difficulty": "Sulit", "prompt": "Tiga jadwal rapat (X, Y, Z) berlangsung berurutan pada pagi, siang, dan sore. Rapat X dilaksanakan sebelum Y, dan Z dilaksanakan setelah Y. Pernyataan yang PASTI salah adalah...", "options": ["Rapat X dilaksanakan paling pertama.", "Rapat X dilaksanakan sebelum rapat Z.", "Rapat Z dilaksanakan lebih awal daripada rapat X.", "Rapat Z dilaksanakan paling terakhir.", "Rapat Y dilaksanakan pada siang hari."], "answer": "C", "explanation": "Urutan pasti adalah X → Y → Z. Oleh karena itu, pernyataan bahwa Z dilaksanakan lebih awal daripada X pasti salah."}, {"id": "LV-076", "no": 76, "category": "Kesimpulan Bacaan", "difficulty": "Sangat Sulit", "prompt": "Bacaan: 'Meski penggunaan energi terbarukan meningkat pesat selama lima tahun terakhir, proporsi bahan bakar fosil dalam bauran energi global masih dominan akibat kebutuhan listrik industri yang terus tumbuh.' Kesimpulan paling akurat adalah...", "options": ["Industri global tidak lagi membutuhkan listrik dalam jumlah besar.", "Energi terbarukan tidak berkembang di sektor mana pun.", "Energi terbarukan mengalami penurunan selama lima tahun terakhir.", "Pertumbuhan energi terbarukan belum cukup menggantikan dominasi bahan bakar fosil secara keseluruhan.", "Bahan bakar fosil telah sepenuhnya dihentikan pemakaiannya."], "answer": "D", "explanation": "Teks secara seimbang menunjukkan peningkatan energi terbarukan sekaligus fakta bahwa bahan bakar fosil tetap dominan akibat pertumbuhan permintaan industri."}, {"id": "LV-077", "no": 77, "category": "Pasti Salah", "difficulty": "Mudah", "prompt": "Seluruh tiket konser untuk hari Sabtu telah habis terjual sejak kemarin. Pernyataan yang PASTI salah adalah...", "options": ["Masih tersisa dua puluh tiket konser hari Sabtu yang dijual hari ini.", "Konser hari Sabtu kemungkinan dipadati penonton.", "Penjualan tiket konser hari Sabtu berlangsung sangat cepat.", "Beberapa penonton sudah memiliki tiket sejak kemarin.", "Panitia menutup loket penjualan tiket hari Sabtu."], "answer": "A", "explanation": "Jika seluruh tiket telah habis terjual kemarin, maka pernyataan bahwa masih tersisa dua puluh tiket hari ini pasti salah karena berkontradiksi langsung."}, {"id": "LV-078", "no": 78, "category": "Logika Pernyataan", "difficulty": "Sangat Sulit", "prompt": "Pernyataan: 'Seseorang lulus seleksi jika dan hanya jika ia memenuhi batas nilai tulis dan lolos wawancara.' Kondisi mana yang menunjukkan pernyataan itu DILANGGAR?", "options": ["Seorang peserta memenuhi kedua syarat dan dinyatakan lulus.", "Seorang peserta memenuhi batas nilai tulis dan lolos wawancara, tetapi dinyatakan tidak lulus.", "Seorang peserta memenuhi batas nilai tulis, tidak lolos wawancara, dan tidak lulus.", "Seorang peserta tidak memenuhi keduanya dan tidak lulus.", "Seorang peserta tidak memenuhi batas nilai tulis dan tidak lulus."], "answer": "B", "explanation": "Biimplikasi (jika dan hanya jika) dilanggar apabila kedua syarat terpenuhi namun kesimpulannya tidak lulus (atau sebaliknya)."}, {"id": "LV-079", "no": 79, "category": "Analogi Verbal", "difficulty": "Menengah", "prompt": "KATALIS : REAKSI = MEDIATOR : ...", "options": ["Peraturan", "Saksi", "Pengadilan", "Hukuman", "Konflik"], "answer": "E", "explanation": "Katalis berperan mempercepat atau memfasilitasi berlangsungnya suatu reaksi kimia tanpa menjadi bagian akhir yang rusak. Mediator berperan memfasilitasi penyelesaian suatu konflik."}, {"id": "LV-080", "no": 80, "category": "Analisis Informasi Tertulis", "difficulty": "Sulit", "prompt": "Ketentuan cuti: 'Pengajuan cuti tahunan minimal 7 hari kerja sebelum tanggal pelaksanaan. Pengajuan mendadak hanya berlaku untuk kondisi darurat medis dengan surat dokter.' Jika karyawan mengajukan cuti liburan 3 hari sebelum berangkat, maka...", "options": ["Pengajuan tidak memenuhi ketentuan cuti tahunan reguler maupun pengecualian darurat.", "Batas pengajuan reguler adalah 2 hari kerja.", "Surat dokter tidak diperlukan untuk kondisi apa pun.", "Liburan termasuk kategori darurat medis.", "Pengajuan otomatis disetujui tanpa syarat."], "answer": "A", "explanation": "Cuti liburan diajukan kurang dari 7 hari kerja dan bukan kondisi darurat medis, sehingga tidak memenuhi syarat reguler maupun pengecualian."}, {"id": "LV-081", "no": 81, "category": "Analisis Pernyataan Kompleks", "difficulty": "Sulit", "prompt": "Jika jadwal pengiriman dipercepat, biaya logistik naik. Jika biaya logistik naik, harga jual perlu disesuaikan atau margin keuntungan turun. Saat ini jadwal dipercepat, tetapi harga jual tidak boleh diubah. Simpulan yang tepat adalah...", "options": ["Jadwal pengiriman kembali normal.", "Harga jual naik otomatis.", "Tidak ada dampak pada keuangan.", "Margin keuntungan akan turun.", "Biaya logistik pasti turun."], "answer": "D", "explanation": "Jadwal dipercepat → biaya naik → (harga disesuaikan ∨ margin turun). Karena harga tidak disesuaikan, maka satu-satunya konsekuensi logis adalah margin keuntungan turun."}, {"id": "LV-082", "no": 82, "category": "Penyempurnaan Kalimat", "difficulty": "Menengah", "prompt": "Kalimat berikut tidak efektif: 'Bagi semua peserta diwajibkan hadir tepat waktu.' Perbaikan paling efektif adalah...", "options": ["Bagi semua peserta wajib untuk hadir tepat waktu.", "Untuk bagi semua peserta diharuskan hadir.", "Semua peserta diwajibkan hadir tepat waktu.", "Kepada semua peserta diwajibkan untuk hadir.", "Semua peserta-peserta wajib hadir tepat waktu."], "answer": "C", "explanation": "Penggunaan kata depan 'bagi' di awal membuat kalimat kehilangan subjek. Menghapus kata 'bagi' menjadikan 'semua peserta' sebagai subjek yang jelas."}, {"id": "LV-083", "no": 83, "category": "Antonim", "difficulty": "Menengah", "prompt": "Antonim yang paling tepat untuk kata EFEMERAL adalah...", "options": ["Muncul secara tiba-tiba", "Berlangsung sangat singkat", "Berubah mengikuti musim", "Bersifat sementara dan rapuh", "Bertahan lama atau abadi"], "answer": "E", "explanation": "'Efemeral' bermakna hanya berlangsung sebentar atau fana. Karena itu, lawan katanya adalah bertahan lama atau abadi."}, {"id": "LV-084", "no": 84, "category": "Kalimat Rumpang", "difficulty": "Sulit", "prompt": "Meskipun instrumen survei tersebut telah ... secara ketat, peneliti tetap menemukan beberapa ... yang perlu diklarifikasi melalui wawancara.", "options": ["diabaikan — konsensus", "disembunyikan — validitas", "ditunda — kepastian", "diringkas — regulasi", "divalidasi — anomali"], "answer": "E", "explanation": "Instrumen survei harus 'divalidasi' secara ketat. Namun meskipun sudah valid, peneliti masih bisa menemukan 'anomali' (penyimpangan data) yang perlu diklarifikasi."}, {"id": "LV-085", "no": 85, "category": "Sinonim", "difficulty": "Menengah", "prompt": "Padanan kata yang paling tepat untuk KONSOLIDASI dalam organisasi adalah...", "options": ["Pengurangan tenaga kerja sementara", "Pengalihan wewenang ke pihak luar", "Pemecahan struktur divisi kerja", "Penyatuan dan penguatan kembali", "Penangguhan agenda operasional"], "answer": "D", "explanation": "'Konsolidasi' bermakna perbuatan memperteguh, memperkuat, atau menyatukan kembali dua atau lebih bagian agar menjadi satu kesatuan yang lebih solid."}, {"id": "LV-086", "no": 86, "category": "Pasti Benar", "difficulty": "Sulit", "prompt": "Dari empat kandidat (P, Q, R, S), hanya dua orang yang diterima. Jika P diterima, maka Q juga diterima. Jika R tidak diterima, maka S diterima. Ternyata R tidak diterima. Pernyataan yang PASTI benar adalah...", "options": ["S diterima.", "Q diterima.", "P dan Q keduanya diterima.", "S tidak diterima.", "P diterima."], "answer": "A", "explanation": "Karena R tidak diterima, maka aturan 'Jika R tidak diterima, maka S diterima' langsung menghasilkan kepastian bahwa S diterima."}, {"id": "LV-087", "no": 87, "category": "Pemahaman Kalimat", "difficulty": "Mudah", "prompt": "Bacalah kalimat berikut: 'Walaupun waktu persiapan sangat singkat, tim tetap berhasil menyerahkan laporan sebelum tenggat.' Pernyataan yang tepat adalah...", "options": ["Laporan tidak selesai akibat keterbatasan waktu.", "Tim menyerahkan laporan lebih cepat dari batas waktu.", "Tenggat waktu dimajukan oleh pimpinan proyek.", "Waktu persiapan berlangsung lebih lama dari rencana.", "Tim meminta perpanjangan waktu karena persiapan singkat."], "answer": "B", "explanation": "Kalimat tersebut menyatakan secara eksplisit bahwa laporan berhasil diserahkan 'sebelum tenggat' meskipun persiapan singkat."}, {"id": "LV-088", "no": 88, "category": "Analisis Informasi Tertulis", "difficulty": "Sangat Sulit", "prompt": "Tabel kebijakan diskon: Pembelian ≥ Rp500.000 mendapat diskon 10%; khusus anggota aktif ditambah diskon 5% dari harga setelah diskon pertama. Jika anggota aktif membeli barang seharga Rp600.000, berapa total diskon yang diperoleh?", "options": ["Rp75.000", "Rp60.000", "Rp90.000", "Rp87.000", "Rp30.000"], "answer": "D", "explanation": "Langkah 1: Diskon pertama 10% × Rp600.000 = Rp60.000 → harga menjadi Rp540.000. Langkah 2: Diskon anggota 5% × Rp540.000 = Rp27.000. Total diskon = Rp60.000 + Rp27.000 = Rp87.000."}, {"id": "LV-089", "no": 89, "category": "Analisis Pernyataan Kompleks", "difficulty": "Sangat Sulit", "prompt": "Dalam sebuah rapat evaluasi, tepat satu dari tiga pernyataan berikut benar: (1) Proyek selesai tepat waktu; (2) Anggaran proyek tidak membengkak; (3) Kualitas proyek melampaui target. Jika ternyata 'proyek terlambat' dan 'kualitas hanya memenuhi target standar', pernyataan mana yang benar?", "options": ["Pernyataan 3 (Kualitas melampaui target)", "Ketiga pernyataan salah semua", "Ketiga pernyataan benar semua", "Pernyataan 2 (Anggaran proyek tidak membengkak)", "Pernyataan 1 (Proyek selesai tepat waktu)"], "answer": "D", "explanation": "Karena proyek terlambat, pernyataan 1 salah. Karena kualitas hanya standar, pernyataan 3 salah. Karena tepat satu pernyataan benar, maka pernyataan 2 pasti benar."}, {"id": "LV-090", "no": 90, "category": "Pengelompokan Makna", "difficulty": "Menengah", "prompt": "Manakah kelompok kata yang paling tepat berada dalam satu medan makna 'evaluasi keputusan'?", "options": ["Distribusi, produksi, konsumsi", "Melodi, harmoni, ritme", "Tinjauan, penilaian, verifikasi", "Dekorasi, ornamen, tekstur", "Rotasi, revolusi, orbit"], "answer": "C", "explanation": "Tinjauan, penilaian, dan verifikasi sama-sama merupakan aktivitas yang dilakukan saat mengevaluasi suatu keputusan atau dokumen."}, {"id": "LV-091", "no": 91, "category": "Klasifikasi Kata", "difficulty": "Mudah", "prompt": "Manakah kata yang TIDAK termasuk dalam satu kelompok yang sama?", "options": ["Transpirasi", "Fotosintesis", "Metamorfosis", "Gravitasi", "Respirasi"], "answer": "D", "explanation": "Metamorfosis, fotosintesis, respirasi, dan transpirasi adalah proses biologis pada makhluk hidup. Gravitasi merupakan fenomena fisika."}, {"id": "LV-092", "no": 92, "category": "Hubungan Antarkata", "difficulty": "Mudah", "prompt": "Pasangan kata yang memiliki jenis hubungan sebab–kondisi serupa dengan 'KEKERINGAN : PANEN GAGAL' adalah...", "options": ["Olahraga : Stadion", "Pendidikan : Ijazah", "Kecerobohan : Kerugian", "Pengobatan : Apotek", "Transportasi : Tiket"], "answer": "C", "explanation": "Kekeringan dapat menyebabkan gagal panen; demikian pula kecerobohan dapat menyebabkan kerugian. Pasangan lain menunjukkan hubungan sarana-hasil atau aktivitas-tempat."}, {"id": "LV-093", "no": 93, "category": "Hubungan Antarkata", "difficulty": "Menengah", "prompt": "Hubungan makna antara kata 'PISAU' dan 'MEMOTONG' paling sepadan dengan...", "options": ["Kuas : Melukis", "Kertas : Menulis", "Meja : Kursi", "Lampu : Siang", "Buku : Rak"], "answer": "A", "explanation": "Pisau adalah alat yang digunakan untuk melakukan tindakan memotong. Kuas adalah alat yang digunakan untuk melakukan tindakan melukis."}, {"id": "LV-094", "no": 94, "category": "Logika Urutan & Hubungan Verbal", "difficulty": "Menengah", "prompt": "Lima peserta selesai ujian secara berurutan: Rina selesai lebih dulu daripada Sita. Tono selesai setelah Sita. Uli selesai lebih dulu daripada Rina. Siapakah yang selesai paling awal?", "options": ["Tono", "Rina", "Uli", "Tidak dapat ditentukan", "Sita"], "answer": "C", "explanation": "Urutan dari paling awal ke paling akhir: Uli → Rina → Sita → Tono. Maka Uli selesai paling awal."}, {"id": "LV-095", "no": 95, "category": "Tidak Dapat Disimpulkan", "difficulty": "Sangat Sulit", "prompt": "Teks: 'Data internal menunjukkan bahwa cabang yang rutin mengadakan evaluasi mingguan rata-rata memiliki tingkat ketepatan laporan lebih tinggi dibandingkan cabang yang hanya mengevaluasi per kuartal.' Hal yang TIDAK dapat disimpulkan adalah...", "options": ["Terdapat perbedaan rata-rata ketepatan laporan antarfrekuensi evaluasi.", "Data internal membandingkan dua pola evaluasi.", "Beberapa cabang mengevaluasi secara mingguan dan lainnya per kuartal.", "Rata-rata ketepatan laporan lebih tinggi pada cabang berevaluasi mingguan.", "Evaluasi mingguan menjamin nol kesalahan pada setiap cabang."], "answer": "E", "explanation": "Istilah 'rata-rata lebih tinggi' tidak berarti menjamin nol kesalahan di setiap cabang tanpa pengecualian."}, {"id": "LV-096", "no": 96, "category": "Analogi Verbal", "difficulty": "Mudah", "prompt": "ARSITEK : DENAH = KOMPONIS : ...", "options": ["Panggung", "Konser", "Partitur", "Instrumen", "Mikrofon"], "answer": "C", "explanation": "Seorang arsitek merancang karya dalam bentuk cetak biru bernama denah. Secara sejajar, seorang komponis menuliskan rancangan musiknya dalam bentuk partitur."}, {"id": "LV-097", "no": 97, "category": "Analisis Pernyataan Kompleks", "difficulty": "Sangat Sulit", "prompt": "Sebuah sistem klasifikasi menetapkan: Dokumen diberi label MERAH jika bersifat rahasia dan mendesak; KUNING jika hanya salah satu dari keduanya; dan HIJAU jika tidak keduanya. Jika suatu dokumen mendesak namun sudah dipublikasikan untuk umum, label yang tepat adalah...", "options": ["HIJAU", "Tidak dapat diberi label", "MERAH", "MERAH dan HIJAU", "KUNING"], "answer": "E", "explanation": "Dokumen mendesak (ya) dan rahasia (tidak, karena sudah dipublikasikan untuk umum). Karena hanya satu kriteria terpenuhi, label yang tepat adalah KUNING."}, {"id": "LV-098", "no": 98, "category": "Pasti Benar", "difficulty": "Menengah", "prompt": "Semua buku di rak atas berbahasa Inggris. Tidak ada novel detektif yang diletakkan di rak atas. Pernyataan yang PASTI benar adalah...", "options": ["Semua buku berbahasa Inggris adalah novel detektif.", "Semua novel detektif berbahasa Indonesia.", "Sebagian novel detektif diletakkan di rak atas.", "Rak bawah hanya berisi kamus.", "Tidak ada buku di rak atas yang berupa novel detektif."], "answer": "E", "explanation": "Kalimat kedua secara eksplisit menyatakan bahwa tidak ada novel detektif di rak atas, sehingga pasti tidak ada buku di rak atas yang merupakan novel detektif."}, {"id": "LV-099", "no": 99, "category": "Tidak Dapat Disimpulkan", "difficulty": "Sulit", "prompt": "Teks: 'Setelah pelatihan komunikasi, nilai kepuasan pelanggan pada tim layanan meningkat sebesar 15 persen.' Pernyataan yang TIDAK dapat disimpulkan dari teks adalah...", "options": ["Ada peningkatan nilai kepuasan pelanggan setelah pelatihan.", "Pelatihan komunikasi telah dilaksanakan oleh tim layanan.", "Peningkatan kepuasan tercatat sebesar 15 persen.", "Jumlah keluhan pelanggan turun tepat 15 persen.", "Teks tidak merinci besaran biaya pelatihan."], "answer": "D", "explanation": "Peningkatan nilai kepuasan 15% tidak otomatis berarti jumlah keluhan turun tepat 15%. Ini adalah asumsi yang tidak didukung teks."}, {"id": "LV-100", "no": 100, "category": "Penalaran Berdasarkan Teks", "difficulty": "Sulit", "prompt": "Teks: 'Dalam seleksi beasiswa, kandidat harus lolos tes tulis dengan skor minimal 75. Kandidat dari daerah tertinggal mendapat tambahan afirmasi 5 poin pada skor akhir tes tulis.' Jika Budi berasal dari daerah tertinggal dan mendapat skor mentah 72, maka...", "options": ["Budi gagal karena skor mentahnya di bawah 75.", "Budi lolos batas skor tes tulis karena skor akhirnya menjadi 77.", "Budi tidak berhak atas poin afirmasi.", "Budi wajib mengulang tes tulis dua kali.", "Skor akhir Budi menjadi 72."], "answer": "B", "explanation": "Skor mentah Budi 72 + afirmasi 5 = 77. Karena 77 ≥ 75, maka Budi lolos batas minimal tes tulis."}];
+
+// ============================================================================
+// STATE GLOBAL
+// ============================================================================
+let pName = "";
+let pCode = "";
+let currentSessionId = "";
+let activeStage = "LOGIN"; // LOGIN | EXAM | RESULT
+let currentIndex = 0;
+let userAnswers = {};
+let examStartTime = null;
+let examEndTime = null;
+let timerInterval = null;
+let secondsLeft = EXAM_DURATION_SEC;
+let isAutoNextLocked = false;
+let isDataSubmitted = false;
+let isSubmittingNow = false;
+let lastPayload = null;
+let chartInstance = null;
+let modalConfirmCb = null;
+
+window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("modalCancelBtn").onclick = closeModal;
+    document.getElementById("modalConfirmBtn").onclick = () => {
+        const cb = modalConfirmCb;
+        closeModal();
+        if (typeof cb === "function") cb();
+    };
+    window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && ["c", "u", "s", "i"].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+        }
+    });
+});
+
+function showModal(title, message, onConfirm, confirmText = "Ya, Lanjutkan") {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalMessage").textContent = message;
+    document.getElementById("modalConfirmBtn").textContent = confirmText;
+    modalConfirmCb = onConfirm;
+    const m = document.getElementById("customModal");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+}
+
+function closeModal() {
+    const m = document.getElementById("customModal");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+    modalConfirmCb = null;
+}
+
+function saveLocalProgress() {
+    try {
+        localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify({
+            pName, pCode, currentSessionId, userAnswers, examStartTime: examStartTime ? examStartTime.toISOString() : null
+        }));
+    } catch (_) {}
+}
+
+function saveFallbackPayload(payload) {
+    try {
+        localStorage.setItem(STORAGE_FALLBACK_KEY, JSON.stringify(payload));
+    } catch (_) {}
+}
+
+function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    document.getElementById("globalTimerBox").classList.remove("timer-warn");
+}
+
+// ============================================================================
+// 1. MULAI UJIAN
+// ============================================================================
+function startSimulation() {
+    const inputEl = document.getElementById("username");
+    const errEl = document.getElementById("loginErrorMsg");
+    const rawName = inputEl.value.trim();
+
+    if (!rawName) {
+        errEl.textContent = "Nama Lengkap Peserta wajib diisi!";
+        errEl.classList.remove("hidden");
+        inputEl.focus();
+        return;
+    }
+    errEl.classList.add("hidden");
+
+    pName = rawName.toUpperCase();
+    pCode = "PRC-" + Math.floor(1000 + Math.random() * 9000);
+    currentSessionId = "LV-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+    userAnswers = {};
+    currentIndex = 0;
+    examStartTime = new Date();
+    examEndTime = null;
+    isDataSubmitted = false;
+    isSubmittingNow = false;
+    activeStage = "EXAM";
+
+    saveLocalProgress();
+
+    document.getElementById("activeParticipantName").textContent = pName;
+    document.getElementById("activeParticipantCode").textContent = `(${pCode})`;
+    document.getElementById("secLogin").classList.add("hidden");
+    document.getElementById("examProgressBar").classList.remove("hidden");
+    document.getElementById("headerSubtestBadge").classList.remove("hidden");
+    document.getElementById("headerSubtestBadge").textContent = "UJIAN BERLANGSUNG";
+    document.getElementById("secCatExam").classList.remove("hidden");
+    document.getElementById("secResult").classList.add("hidden");
+
+    renderQuestion(0);
+    startTimer(EXAM_DURATION_SEC);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// 2. RENDER SOAL, PILIHAN & AUTONEXT
+// ============================================================================
+function renderQuestion(idx) {
+    currentIndex = idx;
+    const q = QUESTION_BANK[idx];
+    const selectedLetter = userAnswers[q.id];
+    const letters = ["A", "B", "C", "D", "E"];
+
+    document.getElementById("qBadgeNumber").textContent = `Soal ${idx + 1} / ${QUESTION_BANK.length}`;
+    document.getElementById("qBadgeCategory").textContent = q.category;
+
+    document.getElementById("qPromptText").textContent = q.prompt;
+
+    const optContainer = document.getElementById("qOptionsContainer");
+    optContainer.innerHTML = "";
+    q.options.forEach((text, i) => {
+        const letter = letters[i];
+        const isSelected = selectedLetter === letter;
+        const row = document.createElement("div");
+        row.className = `opt-card border-2 rounded-xl p-3.5 flex items-start gap-3 bg-white ${isSelected ? "selected" : "border-slate-200"}`;
+        row.innerHTML = `
+            <span class="min-w-[28px] h-7 rounded-lg text-xs font-black flex items-center justify-center flex-shrink-0 ${isSelected ? "text-white" : "bg-slate-100 text-slate-800 border border-slate-300"}"
+                  style="${isSelected ? "background-color:#0b2340;" : ""}">${letter}</span>
+            <span class="text-sm leading-snug pt-0.5">${text}</span>
+        `;
+        row.onclick = () => selectOption(letter);
+        optContainer.appendChild(row);
+    });
+
+    document.getElementById("btnPrevQ").disabled = idx === 0;
+    document.getElementById("btnNextQ").textContent = idx === QUESTION_BANK.length - 1 ? "Selesai Ujian ✓" : "Berikutnya →";
+    renderNavGrid();
+}
+
+function selectOption(letter) {
+    if (isAutoNextLocked || activeStage !== "EXAM") return;
+    const q = QUESTION_BANK[currentIndex];
+    userAnswers[q.id] = letter;
+    saveLocalProgress();
+    renderQuestion(currentIndex);
+
+    const autoNext = document.getElementById("chkAutoNext").checked;
+    if (autoNext && currentIndex < QUESTION_BANK.length - 1) {
+        isAutoNextLocked = true;
+        setTimeout(() => {
+            isAutoNextLocked = false;
+            if (activeStage === "EXAM" && currentIndex < QUESTION_BANK.length - 1) {
+                renderQuestion(currentIndex + 1);
+            }
+        }, 220);
+    }
+}
+
+function renderNavGrid() {
+    const grid = document.getElementById("catNavGrid");
+    let answered = 0;
+
+    grid.innerHTML = QUESTION_BANK.map((q, i) => {
+        const filled = Boolean(userAnswers[q.id]);
+        if (filled) answered++;
+        const isCurrent = i === currentIndex;
+        let cls = "h-7 rounded text-[10px] font-extrabold flex items-center justify-center border cursor-pointer ";
+        cls += filled ? "text-white border-slate-900 " : "bg-white text-slate-700 border-slate-300 hover:border-slate-900 ";
+        if (isCurrent) cls += "ring-2 ring-amber-500 ";
+        const bgStyle = filled ? "background-color:#0b2340;" : "";
+        return `<button type="button" onclick="renderQuestion(${i})" style="${bgStyle}" class="${cls}">${i + 1}</button>`;
+    }).join("");
+
+    document.getElementById("countAnswered").textContent = answered;
+    document.getElementById("countEmpty").textContent = QUESTION_BANK.length - answered;
+    document.getElementById("countTotal").textContent = QUESTION_BANK.length;
+    document.getElementById("progressPctBadge").textContent = `Progres: ${Math.round((answered / QUESTION_BANK.length) * 100)}%`;
+}
+
+function prevCatQuestion() {
+    if (!isAutoNextLocked && currentIndex > 0) renderQuestion(currentIndex - 1);
+}
+
+function nextCatQuestion() {
+    if (isAutoNextLocked) return;
+    if (currentIndex < QUESTION_BANK.length - 1) {
+        renderQuestion(currentIndex + 1);
+    } else {
+        confirmFinishExam();
+    }
+}
+
+function startTimer(totalSec) {
+    stopTimer();
+    secondsLeft = totalSec;
+    updateGlobalTimer(secondsLeft);
+    timerInterval = setInterval(() => {
+        secondsLeft--;
+        updateGlobalTimer(secondsLeft);
+        if (secondsLeft <= 0) {
+            stopTimer();
+            showFinal();
+        }
+    }, 1000);
+}
+
+function updateGlobalTimer(sec) {
+    const m = Math.floor(Math.max(0, sec) / 60);
+    const s = Math.max(0, sec) % 60;
+    const box = document.getElementById("globalTimerBox");
+    box.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    box.classList.toggle("timer-warn", sec > 0 && sec <= 120);
+}
+
+function confirmFinishExam() {
+    const answered = Object.keys(userAnswers).length;
+    const empty = QUESTION_BANK.length - answered;
+    const msg = empty > 0
+        ? `Masih ada ${empty} soal yang belum dijawab. Apakah Anda yakin ingin menyelesaikan tes dan mengirim hasil ke Google Sheets?`
+        : `Seluruh 100 soal telah dijawab. Selesaikan tes, kirim hasil ke Google Sheets, dan tampilkan pembahasan lengkap?`;
+    showModal("Selesaikan Ujian", msg, () => showFinal(), "Ya, Selesai & Kirim");
+}
+
+// ============================================================================
+// 3. PERHITUNGAN HASIL, PEMBAHASAN & PENGIRIMAN GOOGLE SHEETS
+// ============================================================================
+function formatDuration(ms) {
+    const totalSec = Math.max(1, Math.floor(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+async function showFinal() {
+    stopTimer();
+    activeStage = "RESULT";
+    examEndTime = new Date();
+
+    document.getElementById("examProgressBar").classList.add("hidden");
+    document.getElementById("secCatExam").classList.add("hidden");
+    document.getElementById("secResult").classList.remove("hidden");
+    document.getElementById("headerSubtestBadge").textContent = "HASIL & PEMBAHASAN";
+    document.getElementById("globalTimerBox").textContent = "SELESAI";
+
+    let correct = 0;
+    let wrong = 0;
+    let empty = 0;
+    const diffStats = {
+        "Mudah": { correct: 0, total: 0 },
+        "Menengah": { correct: 0, total: 0 },
+        "Sulit": { correct: 0, total: 0 },
+        "Sangat Sulit": { correct: 0, total: 0 }
+    };
+
+    const jawabanList = [];
+    const kunciList = [];
+
+    QUESTION_BANK.forEach((q, idx) => {
+        const ans = userAnswers[q.id] || "";
+        jawabanList.push(`${idx + 1}:${ans || "-"}`);
+        kunciList.push(`${idx + 1}:${q.answer}`);
+        diffStats[q.difficulty].total++;
+
+        if (!ans) {
+            empty++;
+        } else if (ans === q.answer) {
+            correct++;
+            diffStats[q.difficulty].correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    const score = Number(((correct / QUESTION_BANK.length) * 100).toFixed(1));
+    const durationStr = formatDuration(examEndTime - (examStartTime || examEndTime));
+
+    document.getElementById("resName").textContent = pName;
+    document.getElementById("resMetaInfo").textContent = `Kode Peserta: ${pCode} • Session ID: ${currentSessionId} • ${examEndTime.toLocaleString("id-ID")}`;
+    document.getElementById("resScore").textContent = score.toFixed(1);
+    document.getElementById("resPct").textContent = `${score.toFixed(1)}% Benar`;
+    document.getElementById("resCorrect").textContent = correct;
+    document.getElementById("resWrong").textContent = wrong;
+    document.getElementById("resEmpty").textContent = empty;
+    document.getElementById("resDuration").textContent = durationStr;
+
+    // Breakdown Tingkat Kesulitan
+    document.getElementById("difficultyBreakdown").innerHTML = Object.entries(diffStats).map(([diff, st]) => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        const barColor = pct >= 75 ? "bg-emerald-600" : (pct >= 50 ? "bg-amber-500" : "bg-rose-600");
+        return `
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <div class="flex justify-between text-xs font-extrabold mb-1">
+                    <span>${diff}</span>
+                    <span style="color:#0b2340;">${st.correct} / ${st.total} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="${barColor} h-full rounded-full" style="width:${pct}%;"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    // Grafik Distribusi
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(document.getElementById("resultChart"), {
+        type: "bar",
+        data: {
+            labels: ["Benar", "Salah", "Tidak Dijawab"],
+            datasets: [{
+                label: "Jumlah Soal",
+                data: [correct, wrong, empty],
+                backgroundColor: ["#059669", "#e11d48", "#64748b"],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, max: 100 } }
+        }
+    });
+
+    renderReview("ALL");
+
+    // Susun Payload Kompatibel Persona Class
+    const detailRingkasan = `SKOR = ${score.toFixed(1)} | Benar = ${correct}/100 | Salah = ${wrong} | Kosong = ${empty} | ` +
+        Object.entries(diffStats).map(([k, v]) => `${k} = ${v.correct}/${v.total}`).join(" | ");
+
+    lastPayload = {
+        SessionID: currentSessionId,
+        NamaSiswa: pName,
+        KodePeserta: pCode,
+        Program: "PERSONA CLASS - Tes Kecerdasan Logika Verbal",
+        NamaTryout: "Tes Kecerdasan Logika Verbal (100 Soal)",
+        JumlahSoal: QUESTION_BANK.length,
+        Benar: correct,
+        Salah: wrong,
+        Kosong: empty,
+        NilaiAkhir: score,
+        Tanggal: examEndTime.toLocaleDateString("id-ID"),
+        WaktuMulai: examStartTime ? examStartTime.toLocaleTimeString("id-ID") : examEndTime.toLocaleTimeString("id-ID"),
+        WaktuSelesai: examEndTime.toLocaleTimeString("id-ID"),
+        Durasi: durationStr,
+        Kecerdasan: detailRingkasan,
+        JawabanPeserta: jawabanList.join(", "),
+        KunciJawaban: kunciList.join(", ")
+    };
+
+    saveFallbackPayload(lastPayload);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (!isDataSubmitted && !isSubmittingNow) {
+        await sendDataToGoogleSheets(lastPayload);
+    }
+}
+
+function renderReview(filterType) {
+    const container = document.getElementById("reviewContainer");
+    const items = QUESTION_BANK.filter(q => {
+        const ans = userAnswers[q.id];
+        if (filterType === "CORRECT") return ans === q.answer;
+        if (filterType === "WRONG") return ans !== q.answer;
+        return true;
+    });
+
+    if (items.length === 0) {
+        container.innerHTML = `<div class="text-center text-sm text-slate-500 py-8 bg-slate-50 rounded-xl border border-slate-200">Tidak ada soal dalam kategori filter ini.</div>`;
+        return;
+    }
+
+    const letters = ["A", "B", "C", "D", "E"];
+    container.innerHTML = items.map(q => {
+        const ans = userAnswers[q.id] || "";
+        const isCorrect = ans === q.answer;
+        const badgeCls = isCorrect ? "bg-emerald-100 text-emerald-800 border-emerald-200" : (ans ? "bg-rose-100 text-rose-800 border-rose-200" : "bg-slate-200 text-slate-700 border-slate-300");
+        const statusText = isCorrect ? "✓ BENAR" : (ans ? `✗ SALAH (Jawaban Anda: ${ans})` : "• TIDAK DIJAWAB");
+
+        const optsHtml = q.options.map((text, i) => {
+            const letter = letters[i];
+            const isKey = letter === q.answer;
+            const isUser = letter === ans;
+            let rowCls = "px-3 py-2 rounded-lg text-xs border ";
+            if (isKey) rowCls += "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold";
+            else if (isUser && !isKey) rowCls += "bg-rose-50 border-rose-300 text-rose-900 font-semibold";
+            else rowCls += "bg-white border-slate-200 text-slate-700";
+            return `<div class="${rowCls}"><strong class="mr-1.5">${letter}.</strong>${text}${isKey ? " <span class='text-emerald-700'>(Kunci)</span>" : ""}</div>`;
+        }).join("");
+
+        return `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span style="color:#0b2340;" class="text-sm font-black">No. ${q.no}</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-bold">${q.category}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-extrabold ${badgeCls}">${statusText}</span>
+                </div>
+                <p class="text-sm text-slate-900 font-medium whitespace-pre-line mb-3">${q.prompt}</p>
+                <div class="space-y-1.5 mb-3">${optsHtml}</div>
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 text-xs text-slate-800 leading-relaxed">
+                    <strong style="color:#0b2340;">Pembahasan (Kunci: ${q.answer}):</strong> ${q.explanation}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function filterReview(type) {
+    document.querySelectorAll(".review-filter-btn").forEach((btn, idx) => {
+        const types = ["ALL", "WRONG", "CORRECT"];
+        if (types[idx] === type) {
+            btn.style.backgroundColor = "#0b2340";
+            btn.className = "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-white";
+        } else {
+            btn.style.backgroundColor = "";
+            btn.className = "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700";
+        }
+    });
+    renderReview(type);
+}
+
+async function sendDataToGoogleSheets(payload) {
+    if (isSubmittingNow) return;
+    isSubmittingNow = true;
+    const statusDiv = document.getElementById("saveStatus");
+    if (statusDiv) {
+        statusDiv.style.color = "#0b2340";
+        statusDiv.textContent = "⏳ Mengirim hasil tes ke Google Sheets...";
+    }
+
+    try {
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        });
+
+        isDataSubmitted = true;
+        if (statusDiv) {
+            statusDiv.style.color = "#166534";
+            statusDiv.textContent = "✅ Hasil tes telah dikirim ke endpoint Google Apps Script Persona Class. Jika belum terlihat di spreadsheet, gunakan tombol 'Kirim Ulang Sheet' atau unduh cadangan PDF/CSV.";
+        }
+    } catch (err) {
+        console.error("Pengiriman gagal:", err);
+        if (statusDiv) {
+            statusDiv.style.color = "#b91c1c";
+            statusDiv.textContent = "⚠️ Gagal terhubung ke Google Sheets. Periksa koneksi internet lalu tekan tombol 'Kirim Ulang Sheet'.";
+        }
+    } finally {
+        isSubmittingNow = false;
+    }
+}
+
+function retrySendToGoogleSheets() {
+    let payload = lastPayload;
+    if (!payload) {
+        try {
+            const raw = localStorage.getItem(STORAGE_FALLBACK_KEY);
+            if (raw) payload = JSON.parse(raw);
+        } catch (_) {}
+    }
+    if (payload) {
+        isDataSubmitted = false;
+        sendDataToGoogleSheets({ ...payload, WaktuSelesai: new Date().toLocaleTimeString("id-ID") });
+    }
+}
+
+// ============================================================================
+// EKSPOR PDF, JSON, CSV, SALIN RINGKASAN & ULANGI
+// ============================================================================
+async function downloadFullPDF() {
+    const actionBar = document.getElementById("reportActionButtons");
+    actionBar.style.display = "none";
+    try {
+        const element = document.getElementById("captureArea");
+        const canvas = await html2canvas(element, { scale: 1.5, useCORS: true });
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("p", "mm", "a4");
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const imgH = (canvas.height * pageW) / canvas.width;
+
+        let heightLeft = imgH;
+        let position = 0;
+        const imgData = canvas.toDataURL("image/png");
+
+        pdf.addImage(imgData, "PNG", 0, position, pageW, imgH);
+        heightLeft -= pageH;
+        while (heightLeft > 0) {
+            position = heightLeft - imgH;
+            pdf.addPage();
+            pdf.addImage(imgData, "PNG", 0, position, pageW, imgH);
+            heightLeft -= pageH;
+        }
+        pdf.save(`Hasil_Logika_Verbal_100_${pName || "Peserta"}.pdf`);
+    } finally {
+        actionBar.style.display = "block";
+    }
+}
+
+function showExportToast(msg) {
+    const el = document.getElementById("exportToast");
+    if (el) {
+        el.textContent = msg;
+        setTimeout(() => { el.textContent = ""; }, 3500);
+    }
+}
+
+function triggerDownload(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadJsonReport() {
+    if (!lastPayload) return;
+    const fname = `Rekap_Logika_Verbal_${pName}_${currentSessionId}.json`;
+    triggerDownload(fname, JSON.stringify(lastPayload, null, 2), "application/json;charset=utf-8");
+    showExportToast(`✓ ${fname} diunduh.`);
+}
+
+function downloadCsvReport() {
+    if (!lastPayload) return;
+    const headers = ["SessionID", "NamaSiswa", "KodePeserta", "Program", "NamaTryout", "Tanggal", "WaktuMulai", "WaktuSelesai", "Durasi", "JumlahSoal", "Benar", "Salah", "Kosong", "NilaiAkhir", "Kecerdasan"];
+    const row = headers.map(h => `"${String(lastPayload[h] ?? "").replace(/"/g, '""')}"`);
+    const fname = `Rekap_Logika_Verbal_${pName}_${currentSessionId}.csv`;
+    triggerDownload(fname, `${headers.join(",")}\n${row.join(",")}`, "text/csv;charset=utf-8");
+    showExportToast(`✓ ${fname} diunduh.`);
+}
+
+function copyTextSummary() {
+    if (!lastPayload) return;
+    const summary = [
+        `HASIL TES KECERDASAN LOGIKA VERBAL (100 SOAL) — PERSONA CLASS`,
+        `Session ID   : ${lastPayload.SessionID}`,
+        `Nama Peserta : ${lastPayload.NamaSiswa} (${lastPayload.KodePeserta})`,
+        `Tanggal      : ${lastPayload.Tanggal} | Durasi: ${lastPayload.Durasi}`,
+        `Hasil        : Benar ${lastPayload.Benar} | Salah ${lastPayload.Salah} | Kosong ${lastPayload.Kosong}`,
+        `Nilai Akhir  : ${lastPayload.NilaiAkhir}`
+    ].join("\n");
+
+    try {
+        const ta = document.createElement("textarea");
+        ta.value = summary;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showExportToast("✓ Ringkasan hasil disalin ke clipboard.");
+    } catch (_) {
+        showExportToast("• Gunakan Unduh JSON / CSV.");
+    }
+}
+
+function backToMenu() {
+    stopTimer();
+    activeStage = "LOGIN";
+    currentIndex = 0;
+    userAnswers = {};
+    isDataSubmitted = false;
+    isSubmittingNow = false;
+
+    document.getElementById("secResult").classList.add("hidden");
+    document.getElementById("secCatExam").classList.add("hidden");
+    document.getElementById("examProgressBar").classList.add("hidden");
+    document.getElementById("headerSubtestBadge").classList.add("hidden");
+    document.getElementById("globalTimerBox").textContent = "SIAP";
+    document.getElementById("secLogin").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
+```[cite: 1]
